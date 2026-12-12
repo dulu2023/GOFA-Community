@@ -1,0 +1,9 @@
+node_modules/
+dist/
+._*
+.env*
+*.key
+*.agekey
+*.pem
+*.dump
+*.log

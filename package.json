@@ -1,0 +1,20 @@
+{
+  "name": "gofa-community",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "imports": { "#contracts": "./dist/packages/contracts/src/index.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "example": "node examples/route.mjs"
+  },
+  "dependencies": {
+    "d3-delaunay": "6.0.4",
+    "pixi.js": "8.19.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/d3-delaunay": "6.0.4",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,37 @@
+GOFA Community 非商业源码许可协议 1.0
+
+1. 适用范围
+本许可适用于 maxcat1208 在 GOFA-Community 仓库中依本许可发布且有权许可的源代码和文档（下称“本软件”）。许可人是相关权利人或其授权代表。第三方依赖各自适用其原许可。商标、名称、游戏美术、音乐、模型及其他第三方内容的权利由各自权利人保留。本许可不授予访问任何在线服务、账号或数据的权限。
+
+2. 非商业许可
+遵守以下条件时，许可人授予你全球、免费、非独占的许可，允许为非商业目的使用、复制、研究、修改、运行、展示和分发本软件的源代码、编译版本及修改版本。允许个人部署、社区协作及无商业目的的免费公益服务。
+
+3. 商业使用须事先取得书面授权
+任何以直接或间接获得商业利益或金钱报酬为目的的使用均须事先与相应权利人或其授权代表达成单独的书面商业许可协议。商业使用包括销售代码或软件、付费二次开发、收费部署或托管、在商业产品中集成，以及通过充值、道具、会员、广告、推广返佣或以赞助换取权益等方式运营服务。即使用户免费使用、尚未盈利或由关联方收款，本条仍适用。
+
+改名、换皮、移植、重构或仅复用部分代码时，对其中仍受本许可约束的内容同样适用上述条件。你可以提出固定许可费、按收入分成或其他方案。费用、比例、计算口径、结算周期和授权范围以双方另行签订的书面协议为准。本许可不设默认分成，也不赋予通过单方面付款、署名或事后分成取得商业许可的权利。权利人可以拒绝商业授权。
+
+4. 分发与修改
+分发时须附上本许可全文，保留已有的版权、署名及第三方许可声明，并清楚标注修改及其日期。接收者对其中的本软件直接依本许可取得权利。不得对本软件授予超出本许可的权利，也不得暗示获得官方认可。你保留对自己独立新增内容依法享有的权利。法律允许无需许可的行为不受本许可限制。
+
+5. 终止与责任
+违反本许可时，本许可授予你的权利自动终止。你须停止依赖本许可的使用和分发，直至取得书面恢复授权。法律允许的范围内，本软件按现状提供，许可人不提供担保，亦不对使用本软件产生的损失承担责任。未明确授予的权利由相应权利人保留。中英文有歧义时以中文为准。
+
+GOFA Community Noncommercial Source License 1.0
+
+1. Scope
+This license covers the source code and documentation that maxcat1208 publishes under this license in GOFA-Community and has the right to license (the Software). The licensor is the relevant rights holder or its authorized representative. Third-party dependencies retain their own licenses. Rights in trademarks, names, game artwork, music, models and other third-party content remain with their respective owners. This license grants no access to online services, accounts or data.
+
+2. Noncommercial grant
+Subject to the following conditions, the licensor grants you a worldwide, royalty-free, nonexclusive license to use, copy, study, modify, run, display and distribute the Software in source, compiled or modified form for noncommercial purposes. Personal deployments, community collaboration and free community services without a commercial purpose are permitted.
+
+3. Prior written permission for commercial use
+Before using the Software for direct or indirect commercial advantage or monetary compensation, you must enter into a separate written commercial agreement with the relevant rights holder or its authorized representative. Commercial use includes selling code or software, paid customization, paid deployment or hosting, integration into commercial products and services monetized through top-ups, items, memberships, advertising, referral commissions or sponsorship in exchange for benefits. This applies even if end users pay nothing, the operation has yet to turn a profit or an affiliate collects the revenue.
+
+Renaming, reskinning, porting, refactoring or reusing part of the code leaves these conditions applicable to covered material that remains. You may propose a fixed license fee, a revenue share or other terms. The separate written agreement determines fees, rates, calculation basis, settlement periods and scope. There is no default revenue share. Unilateral payment, attribution or sharing proceeds after the fact cannot grant commercial permission. Rights holders may decline a request.
+
+4. Redistribution and modifications
+Include this entire license with distributions, retain existing copyright, attribution and third-party notices, and clearly mark changes and dates. Recipients receive rights to the included Software directly under this license. You may not grant broader rights to the Software or imply official endorsement. You retain rights you hold in your independent additions. This license does not restrict acts permitted by law without permission.
+
+5. Termination and liability
+Your rights under this license terminate automatically on breach. Stop uses and distribution relying on this license until written reinstatement. To the extent permitted by law, the Software is provided as is, without warranty or liability for losses arising from its use. All ungranted rights remain with their holders. The Chinese text controls in case of ambiguity.
