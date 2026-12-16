@@ -2,19 +2,26 @@
   "name": "gofa-community",
   "private": true,
   "type": "module",
-  "license": "SEE LICENSE IN LICENSE",
-  "imports": { "#contracts": "./dist/packages/contracts/src/index.js" },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "example": "node examples/route.mjs"
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=24 <25"
   },
-  "dependencies": {
-    "d3-delaunay": "6.0.4",
-    "pixi.js": "8.19.0",
-    "zod": "4.4.3"
+  "scripts": {
+    "build": "node apps/web/scripts/generate-assets.mjs && pnpm --filter @gofa/web build",
+    "start": "node scripts/community.mjs",
+    "example": "pnpm --filter @gofa/server exec tsx ../../examples/route.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "db:init": "node scripts/community.mjs init",
+    "configure": "node scripts/configure.mjs"
   },
   "devDependencies": {
-    "@types/d3-delaunay": "6.0.4",
-    "typescript": "5.9.3"
+    "@playwright/test": "^1.62.0",
+    "@types/node": "latest",
+    "esbuild": "0.28.1",
+    "eslint": "latest",
+    "sharp": "^0.35.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.65.0",
+    "vitest": "latest"
   }
 }

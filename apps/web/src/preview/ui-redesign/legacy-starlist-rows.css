@@ -1,0 +1,461 @@
+.legacy-starlist .legacy-starlist-stock.is-full strong { color: #ff3939; }
+.legacy-starlist .legacy-starlist-rows {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.legacy-starlist .legacy-starlist-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 93px minmax(150px, 1fr) minmax(324px, 421px) 100px;
+  align-items: center;
+  min-height: 86px;
+  width: 100%;
+  margin: 0;
+  border-bottom: 1px solid #2495ae;
+  background: transparent;
+}
+
+.legacy-starlist .legacy-starlist-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 521px;
+  top: 36px;
+  height: 21px;
+  background: repeating-linear-gradient(-45deg, #72894c40 0 11px, transparent 11px 17px);
+  pointer-events: none;
+}
+
+.legacy-starlist .legacy-starlist-row::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(45deg, #002536 48%, #2495ae 49% 53%, transparent 54%);
+  pointer-events: none;
+}
+
+.legacy-starlist .legacy-starlist-planet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.legacy-starlist-planet:hover { filter: brightness(1.15); }
+.legacy-starlist-planet:focus-visible { outline: 2px solid #49e0ee; outline-offset: -4px; }
+
+.legacy-starlist .legacy-starlist-planet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 3deg, #99b8b96b 0 67deg, transparent 67deg 80deg, #8db0b96b 80deg 155deg, transparent 155deg 174deg, #87a4aa6b 174deg 286deg, transparent 286deg 325deg, #a2bfc76b 325deg);
+  mask: radial-gradient(circle, transparent 49%, #000 51% 68%, transparent 70%);
+}
+
+.legacy-starlist .legacy-starlist-planet img {
+  position: relative;
+  display: block;
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  object-fit: contain;
+  box-shadow: 0 0 1px 1px #9cb8b6;
+}
+
+.legacy-starlist .legacy-starlist-planet .original-planet-threat-marker {
+  width: 31px;
+  height: 28px;
+}
+
+/* Citadel PNGs preserve transparent crystal padding. Scale their visible
+   sphere to the same diameter as ordinary planet thumbnails. */
+.legacy-starlist .legacy-starlist-planet img[src*="planet-focus-citadel-"] {
+  transform: scale(1.32);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.legacy-starlist .legacy-starlist-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 68px;
+  width: 100%;
+  padding: 0 8px;
+  color: #f7fbff;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.legacy-starlist .legacy-starlist-name-line {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  width: 100%;
+  gap: 8px;
+}
+
+.legacy-starlist .legacy-starlist-name-line > strong {
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legacy-starlist .legacy-starlist-note-tools {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  min-width: 0;
+  gap: 6px;
+}
+
+.legacy-starlist .legacy-starlist-name small {
+  margin-top: 2px;
+  color: #00d6f0;
+  font-size: 18px;
+  line-height: 25px;
+  white-space: nowrap;
+}
+
+.legacy-starlist .legacy-starlist-note {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #f5cf67;
+  font-size: 14px;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legacy-starlist .legacy-starlist-note-edit {
+  flex: 0 0 auto;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  color: #7ce7f0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.legacy-starlist .legacy-starlist-note-edit:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.legacy-starlist .legacy-starlist-resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-width: 0;
+}
+
+.legacy-starlist .legacy-starlist-resource {
+  position: relative;
+  display: grid;
+  grid-template-rows: 27px 37px;
+  min-width: 0;
+  padding-left: 15px;
+  padding-right: 2px;
+}
+
+.legacy-starlist .legacy-starlist-resource::before,
+.legacy-starlist .legacy-starlist-resource:last-child::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 3px;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #d8f3f2a6 25% 75%, transparent);
+  box-shadow: 1px 0 3px #ddfcff45;
+  pointer-events: none;
+}
+
+.legacy-starlist .legacy-starlist-resource:last-child::after {
+  left: auto;
+  right: 0;
+}
+
+.legacy-starlist .legacy-starlist-stock,
+.legacy-starlist .legacy-starlist-count {
+  display: grid;
+  grid-template-columns: 40px 11px minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  color: #f5fafb;
+}
+
+.legacy-starlist .legacy-starlist-stock > .legacy-glyph {
+  justify-self: center;
+  width: 35px;
+  height: 27px;
+}
+
+.legacy-starlist .legacy-starlist-stock > i,
+.legacy-starlist .legacy-starlist-count > i {
+  color: #00d3e9;
+  font-size: 18px;
+  font-style: normal;
+  line-height: 24px;
+  text-align: center;
+}
+
+.legacy-starlist .legacy-starlist-stock > strong,
+.legacy-starlist .legacy-starlist-count > strong {
+  min-width: 0;
+  color: #f7fbff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 25px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.legacy-starlist .legacy-starlist-count > strong {
+  color: #ffda00;
+}
+
+.legacy-starlist .legacy-starlist-unit {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 40px;
+  color: #034159;
+  background: #ffad00;
+  clip-path: polygon(12% 0, 88% 0, 100% 53%, 82% 77%, 50% 100%, 18% 77%, 0 53%);
+}
+
+.legacy-starlist .legacy-starlist-unit--carrier > .legacy-glyph {
+  width: 25px;
+  height: 30px;
+  margin-top: -4px;
+}
+
+.legacy-starlist .legacy-starlist-enter {
+  --starlist-ring: #779ca66b;
+  --starlist-inner-ring: #4698a8;
+  position: relative;
+  isolation: isolate;
+  contain: paint;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 80px;
+  height: 80px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #020d12;
+  background: radial-gradient(circle, #fbffff 0 31%, #bddbe0 32% 34%, #021923 36% 40%, var(--starlist-inner-ring) 42% 45%, #1a4c5c 46% 49%, #073141 50% 55%, transparent 57%);
+  cursor: pointer;
+}
+
+.legacy-starlist .legacy-starlist-enter::before,
+.legacy-starlist .legacy-starlist-enter::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 12deg, var(--starlist-ring) 0 54deg, transparent 54deg 72deg, var(--starlist-ring) 72deg 156deg, transparent 156deg 173deg, var(--starlist-ring) 173deg 258deg, transparent 258deg 275deg, var(--starlist-ring) 275deg 339deg, transparent 339deg);
+  mask: radial-gradient(circle, transparent 57%, #000 59% 68%, transparent 70%);
+  pointer-events: none;
+}
+
+.legacy-starlist .legacy-starlist-enter::after {
+  inset: 6px;
+  transform: rotate(24deg);
+  opacity: .7;
+}
+
+.legacy-starlist .legacy-starlist-row.is-ready .legacy-starlist-enter {
+  --starlist-ring: #63d777aa;
+  --starlist-inner-ring: #1df45b;
+  box-shadow: inset 0 0 13px #3dff6240;
+  filter: drop-shadow(0 0 6px #37ef55b3);
+}
+
+.legacy-starlist .legacy-starlist-enter:hover,
+.legacy-starlist .legacy-starlist-enter:focus-visible {
+  filter: brightness(1.25);
+  outline: 1px solid #49e0ee;
+  outline-offset: -6px;
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .legacy-starlist .legacy-starlist-row {
+    grid-template-columns: 76px minmax(150px, 1fr) minmax(312px, 390px) 76px;
+  }
+
+  .legacy-starlist .legacy-starlist-row::before {
+    right: 466px;
+  }
+
+  .legacy-starlist .legacy-starlist-planet,
+  .legacy-starlist .legacy-starlist-enter {
+    width: 74px;
+    height: 74px;
+  }
+
+  .legacy-starlist .legacy-starlist-resource {
+    padding-left: 5px;
+  }
+
+  .legacy-starlist .legacy-starlist-stock,
+  .legacy-starlist .legacy-starlist-count {
+    grid-template-columns: 36px 8px minmax(0, 1fr);
+  }
+
+  .legacy-starlist .legacy-starlist-stock > strong,
+  .legacy-starlist .legacy-starlist-count > strong {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .legacy-starlist .legacy-starlist-row {
+    grid-template-columns: 68px minmax(0, 1fr) 68px;
+    grid-template-rows: 66px auto;
+    min-height: 138px;
+    padding: 3px 0 8px;
+  }
+
+  .legacy-starlist .legacy-starlist-row::before {
+    top: 33px;
+    left: 7px;
+    right: 70px;
+    height: 17px;
+    opacity: .65;
+  }
+
+  .legacy-starlist .legacy-starlist-planet,
+  .legacy-starlist .legacy-starlist-enter {
+    width: 66px;
+    height: 66px;
+  }
+
+  .legacy-starlist .legacy-starlist-planet img {
+    width: 47px;
+    height: 47px;
+  }
+
+  .legacy-starlist .legacy-starlist-name {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 58px;
+    padding-inline: 6px;
+  }
+
+  .legacy-starlist .legacy-starlist-name-line > strong {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .legacy-starlist .legacy-starlist-name small {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .legacy-starlist .legacy-starlist-resources {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding-inline: 4px;
+  }
+
+  .legacy-starlist .legacy-starlist-enter {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .legacy-starlist .legacy-starlist-resource {
+    grid-template-rows: 26px 32px;
+    padding-left: 5px;
+    padding-right: 4px;
+  }
+
+  .legacy-starlist .legacy-starlist-stock,
+  .legacy-starlist .legacy-starlist-count {
+    grid-template-columns: 31px 7px minmax(0, 1fr);
+  }
+
+  .legacy-starlist .legacy-starlist-stock > .legacy-glyph {
+    width: 28px;
+    height: 25px;
+  }
+
+  .legacy-starlist .legacy-starlist-stock > strong,
+  .legacy-starlist .legacy-starlist-count > strong {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .legacy-starlist .legacy-starlist-unit {
+    width: 30px;
+    height: 33px;
+  }
+
+  .legacy-starlist .legacy-starlist-unit > svg {
+    width: 23px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 390px) {
+  .legacy-starlist .legacy-starlist-resource {
+    padding-inline: 3px;
+  }
+
+  .legacy-starlist .legacy-starlist-stock,
+  .legacy-starlist .legacy-starlist-count {
+    grid-template-columns: 26px 5px minmax(0, 1fr);
+  }
+
+  .legacy-starlist .legacy-starlist-stock > .legacy-glyph {
+    width: 24px;
+  }
+
+  .legacy-starlist .legacy-starlist-stock > strong,
+  .legacy-starlist .legacy-starlist-count > strong {
+    font-size: 14px;
+  }
+
+  .legacy-starlist .legacy-starlist-unit {
+    width: 25px;
+    height: 30px;
+  }
+
+  .legacy-starlist .legacy-starlist-unit > svg {
+    width: 21px;
+    height: 24px;
+  }
+}

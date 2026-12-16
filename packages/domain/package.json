@@ -1,0 +1,15 @@
+{
+  "name": "@gofa/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./battle-snapshot": "./src/battle-snapshot.ts"
+  },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@gofa/contracts": "workspace:*",
+    "@gofa/content": "workspace:*"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

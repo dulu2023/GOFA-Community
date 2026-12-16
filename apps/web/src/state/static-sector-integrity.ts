@@ -1,4 +1,4 @@
-import { stableJson, type StaticSectorSnapshot } from "#contracts";
+import { stableJson, type StaticSectorSnapshot } from "@gofa/contracts";
 
 export type IntegrityCheckOptions = {
   requireHash?: boolean;

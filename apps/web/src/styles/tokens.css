@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  --hud-bg-0: #02080d;
+  --hud-bg-1: rgba(5, 22, 33, 0.9);
+  --hud-bg-2: rgba(10, 39, 54, 0.88);
+  --hud-line: #2aa9d4;
+  --hud-line-soft: rgba(42, 169, 212, 0.42);
+  --hud-text: #f1f6f8;
+  --hud-muted: #a9bbc3;
+  --state-friendly: #55c77b;
+  --state-hostile: #e15454;
+  --state-warning: #e2b84f;
+  --state-neutral: #7897a3;
+  --affiliation-self: #22cce8;
+  --affiliation-same-alliance: #55c77b;
+  --affiliation-diplomatic-friend: #a879e8;
+  --affiliation-neutral: #e2b84f;
+  --affiliation-hostile: #e64b78;
+  --map-uncontrolled: #dce7eb;
+  --colonization-high: #55c77b;
+  --colonization-medium: #e5bd4f;
+  --colonization-low: #df5d67;
+  --resource-metal: #c8d4da;
+  --resource-gas: #4bb8d1;
+  --resource-crystal: #9d83e6;
+  --touch-target: 44px;
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--hud-bg-0);
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: 0;
+}

@@ -1,0 +1,839 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1785093010859,
+      "tag": "0000_big_crystal",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1785094272567,
+      "tag": "0001_good_overlord",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1785101296536,
+      "tag": "0002_hard_gravity",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1785103780190,
+      "tag": "0003_silly_magus",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1785104687539,
+      "tag": "0004_elite_tarantula",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1785151419790,
+      "tag": "0005_faithful_galaxy_map",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1785241623288,
+      "tag": "0006_cooing_namorita",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1785244107693,
+      "tag": "0007_famous_catseye",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1785250000000,
+      "tag": "0008_alliance_relay_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1785251000000,
+      "tag": "0009_lame_slipstream",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1785275574609,
+      "tag": "0010_lonely_gorilla_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1785297676572,
+      "tag": "0011_rich_scourge",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1785348813901,
+      "tag": "0012_mothership_harbor",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1785349157449,
+      "tag": "0013_player_hud_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1785349272731,
+      "tag": "0014_docked_harbor_constraint",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1785396000000,
+      "tag": "0015_reconcile_planet_economies",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1785456000000,
+      "tag": "0016_planet_base",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1785459600000,
+      "tag": "0017_espionage_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1785644487178,
+      "tag": "0018_clumsy_madrox",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1785645354594,
+      "tag": "0019_nasty_callisto",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1785663609236,
+      "tag": "0020_stale_payback",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1785665600156,
+      "tag": "0021_timed_structure_removal",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1785686500000,
+      "tag": "0022_lyrical_morlocks",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1785720549633,
+      "tag": "0023_nasty_landau",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1785753588483,
+      "tag": "0024_mothership_modules_and_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1785762999903,
+      "tag": "0025_wealthy_ben_urich",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1785924967591,
+      "tag": "0026_carrier_tonnage_and_levels",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1786000000000,
+      "tag": "0027_relic_production",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1786170436914,
+      "tag": "0028_absent_venus",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1786186602461,
+      "tag": "0029_claimable_jobs_and_scan_capacity",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1786200000000,
+      "tag": "0030_detached_ready_scans",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1786200000001,
+      "tag": "0031_scan_reservation_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1786250000000,
+      "tag": "0032_season_commander_experience",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1786251000000,
+      "tag": "0033_frozen_development_xp",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1786252000000,
+      "tag": "0034_durable_relic_claims",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1786437269820,
+      "tag": "0035_commander_skill_allocation_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1786460448141,
+      "tag": "0036_friendly_switch",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1786484188238,
+      "tag": "0037_playtest_birth_pool",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1786486172244,
+      "tag": "0038_simple_fat_cobra",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1786557214043,
+      "tag": "0039_noisy_hedge_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1786558367926,
+      "tag": "0040_clever_leper_queen",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1786561588648,
+      "tag": "0041_clammy_bug",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1786680146134,
+      "tag": "0042_dry_starbolt",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1786683087027,
+      "tag": "0043_curvy_jigsaw",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1786951995180,
+      "tag": "0044_playtest_password_credentials",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1786953000000,
+      "tag": "0045_unreserved_playtest_start",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1787052000000,
+      "tag": "0046_fleet_spy_drone_cargo",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1787053000000,
+      "tag": "0047_repair_structure_job_claims",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1787054000000,
+      "tag": "0048_blueprint_certification",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1787055000000,
+      "tag": "0049_fleet_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1787220000000,
+      "tag": "0050_scan_mission_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1787274000000,
+      "tag": "0051_event_lifecycle_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1787350000000,
+      "tag": "0052_economy_rule_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1787910515717,
+      "tag": "0053_broad_magma",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1788170000000,
+      "tag": "0054_fleet_dispatch_batches",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1788526015686,
+      "tag": "0055_remarkable_betty_ross",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1788639012912,
+      "tag": "0056_due_job_failure_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1788725400000,
+      "tag": "0057_fleet_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1789100000000,
+      "tag": "0058_original_carrier_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1789194969992,
+      "tag": "0059_fleet_avoid_combat",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1789280000000,
+      "tag": "0060_dispatch_independent",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1789360000000,
+      "tag": "0061_asset_list_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1789450000000,
+      "tag": "0062_report_read_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1789451000000,
+      "tag": "0063_alliance_governance",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1789452000000,
+      "tag": "0064_report_deletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1789453000000,
+      "tag": "0065_alliance_conversations",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1789454000000,
+      "tag": "0066_alliance_deferred_retreats",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1789455000000,
+      "tag": "0067_deferred_retreat_owner_compat",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1789690000000,
+      "tag": "0068_abandoned_planet_retreats",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1789691000000,
+      "tag": "0069_harbor_storage_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1789692000000,
+      "tag": "0070_commander_level_1000",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1789693000000,
+      "tag": "0071_normalize_species_bonus",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1789694000000,
+      "tag": "0072_bump_sector_cache_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1789695000000,
+      "tag": "0073_commander_missing_skills",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1789790000000,
+      "tag": "0074_planet_bookmarks",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1789900000000,
+      "tag": "0075_commander_skill_costs",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1789990000000,
+      "tag": "0076_void_gameplay",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1790076400000,
+      "tag": "0077_blueprint_upgrade_levels",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1790080000000,
+      "tag": "0078_social_mail_chat_marks",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1790081000000,
+      "tag": "0079_alliance_chat_channel",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1790082000000,
+      "tag": "0080_battle_windows",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1790083000000,
+      "tag": "0081_void_original_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1790084000000,
+      "tag": "0082_planet_note_bookmark_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1790085000000,
+      "tag": "0083_void_reward_threshold_2000",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1790086000000,
+      "tag": "0084_repair_void_reward_threshold",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1790087000000,
+      "tag": "0085_void_reward_winner_threshold",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1790088000000,
+      "tag": "0086_allow_credit_only_expansion_quotes",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1790267000000,
+      "tag": "0087_worker_queue_performance",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1790269000000,
+      "tag": "0088_due_job_arrival_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1790271000000,
+      "tag": "0089_notification_outbox_claim_lease",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1790496894920,
+      "tag": "0090_due_job_autovacuum",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1790497800000,
+      "tag": "0091_commander_level_2000",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1790586000000,
+      "tag": "0092_void_fortress_region",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1790587000000,
+      "tag": "0093_scan_mission_array_detachment",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1790588000000,
+      "tag": "0094_fleet_dispatch_batch_order_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1790589000000,
+      "tag": "0095_expansion_license_limit_10",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1790590000000,
+      "tag": "0096_void_reward_reconciliation",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1790591000000,
+      "tag": "0097_void_identity_reservation",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1790592000000,
+      "tag": "0098_fleet_capacity_expansions",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1790593000000,
+      "tag": "0099_scan_mission_live_list_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1790679600000,
+      "tag": "0100_fleet_dispatch_batch_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1790931600000,
+      "tag": "0101_commander_level_5000",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1791158400000,
+      "tag": "0102_scan_mission_maintenance_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1791231000000,
+      "tag": "0103_void_carrier_full_crystal_cost",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1791234600000,
+      "tag": "0104_report_participant_player_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1791309600000,
+      "tag": "0105_void_defense_order_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1791514800000,
+      "tag": "0106_allied_tech_event_config",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1791516000000,
+      "tag": "0107_report_participant_unread_active_idx",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1791517200000,
+      "tag": "0108_hot_table_autovacuum",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1791949000000,
+      "tag": "0109_expansion_license_limit_20",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1791973000000,
+      "tag": "0110_due_job_entity_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1792121517770,
+      "tag": "0111_commander_level_10000",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1792232970241,
+      "tag": "0112_planet_recent_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1792233514835,
+      "tag": "0113_fleet_order_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1792321200000,
+      "tag": "0114_hot_read_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1792569600000,
+      "tag": "0115_void_tactical_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1792746000000,
+      "tag": "0116_receipt_compaction_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1794218700000,
+      "tag": "0117_actor_active_function_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1794355200000,
+      "tag": "0118_permanent_commander_progression",
+      "breakpoints": true
+    }
+  ]
+}

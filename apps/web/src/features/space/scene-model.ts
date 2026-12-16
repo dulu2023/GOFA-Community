@@ -1,4 +1,4 @@
-import type { Planet, SectorSnapshot, StarSystem } from "#contracts";
+import type { Planet, SectorSnapshot, StarSystem } from "@gofa/contracts";
 
 export type GalaxyNode = {
   system: StarSystem;

@@ -1,0 +1,105 @@
+.original-building-glyph { display: block; object-fit: contain; flex-shrink: 0; }
+
+/* 0030/0298 original captures: tall side panels, one ring per insignia,
+   compact row spacing independent of viewport height. */
+.ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics {
+  top: 50%; bottom: auto; height: auto; max-height: 94.8%;
+  display: flex; flex-direction: column;
+  animation: legacy-planet-panel-in 180ms ease both;
+  background: radial-gradient(ellipse at 48% 0, #146a8d, transparent 57%), #002536;
+}
+.legacy-planet-actions.legacy-planet-actions--statistics > .legacy-panel-content {
+  height: auto; min-height: 0; max-height: none; flex: 0 1 auto;
+  padding: 5px 10px 12px;
+}
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-panel-title {
+  flex-basis: 82px; min-height: 82px; background: transparent;
+}
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-title-icon { width: 92px; flex-basis: 92px; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-panel-title h2 { font-size: 30px; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-statistics {
+  flex: 0 1 auto;
+  --stat-row-height: 61px;
+  --stat-icon-size: 46px;
+  --stat-star-size: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='160'%3E%3Cpath d='M66 80h12m-6-6v12' stroke='%23006b82' stroke-width='1.5'/%3E%3C/svg%3E");
+  scrollbar-width: auto;
+  padding-right: 7px;
+}
+.ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-row {
+  grid-template-columns: var(--stat-icon-size) minmax(0, 1fr) calc(var(--stat-star-size) * 5) 47px;
+  min-height: var(--stat-row-height); gap: 10px;
+  padding: 5px 5px 5px 15px; font-size: 23px; color: #00ceea;
+}
+.ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-row > strong { font-size: 23px; }
+.ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-type { min-height: var(--stat-row-height); }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-action-icon {
+  width: var(--stat-icon-size); height: var(--stat-icon-size);
+  border: 1.5px solid #bcc6c8; background: #001f2cb3;
+}
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-action-icon .original-building-glyph { width: 88%; height: 88%; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-rating,
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-rating > span { height: var(--stat-star-size); }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-rating svg { width: var(--stat-star-size); height: var(--stat-star-size); flex-basis: var(--stat-star-size); }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-row::before,
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner::before {
+  top: calc(50% - 8px); height: 25px; right: 14%; left: 2px;
+  background: repeating-linear-gradient(135deg, #728c4142 0 16px, transparent 16px 23px);
+  mask-image: linear-gradient(90deg, #000 50%, transparent);
+}
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner {
+  position: relative; isolation: isolate; flex-wrap: nowrap; padding: 0 0 5px 7px;
+  min-height: 66px; gap: 6px; font-size: 23px;
+}
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner::before { content: ''; position: absolute; z-index: -1; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner > strong { flex: 1; min-width: 0; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner > span { flex-shrink: 0; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner > .legacy-circle { width: 80px; height: 80px; min-height: 80px; flex-shrink: 0; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner svg { margin: 0; }
+.legacy-planet-actions.legacy-planet-actions--statistics .legacy-panel-title > .legacy-circle { --circle-size: 72px; }
+
+.ui-redesign .legacy-planet-buildings:not(.lb-is-detail) {
+  width: 62.5%; right: 1%; top: 3.4%; bottom: 1.8%;
+}
+.legacy-planet-buildings:not(.lb-is-detail) .lb-title { min-height: 88px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-title h2 { font-size: 32px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-title .original-building-glyph { width: 43px; height: 43px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-title > .lb-round { --circle-size: 72px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-scroll {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='157' height='173'%3E%3Cpath d='M65 12h12m-6-6v12' stroke='%23006880' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+.legacy-planet-buildings:not(.lb-is-detail) .lb-list-row { min-height: 86px; gap: 13px; padding-left: 10px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-ring { width: 50px; height: 50px; flex-basis: 50px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-ring .original-building-glyph { width: 90%; height: 90%; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-list-copy strong,
+.legacy-planet-buildings:not(.lb-is-detail) .lb-list-copy small { font-size: 24px; line-height: 1.2; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-list-copy strong { white-space: normal; overflow-wrap: anywhere; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-list-row > .lb-round { --circle-size: 80px; }
+.legacy-planet-buildings:not(.lb-is-detail) .lb-list-row::before {
+  top: 43%; height: 27px; right: 110px;
+  background: repeating-linear-gradient(135deg, #728c4142 0 19px, transparent 19px 28px);
+}
+@media (max-height: 760px), (max-width: 1050px) {
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-panel-title { min-height: 60px; flex-basis: 60px; }
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-panel-title h2 { font-size: 24px; }
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-panel-title > .legacy-circle { --circle-size: 54px; }
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-title-icon { width: 66px; flex-basis: 66px; }
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-statistics { --stat-row-height: 51px; --stat-icon-size: 34px; --stat-star-size: 15px; }
+  .ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-row { font-size: 17px; gap: 7px; padding-left: 7px; grid-template-columns: var(--stat-icon-size) minmax(0,1fr) calc(var(--stat-star-size) * 5) 36px; }
+  .ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-row > strong { font-size: 17px; }
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner { min-height: 53px; font-size: 17px; }
+  .legacy-planet-actions.legacy-planet-actions--statistics .legacy-planet-stat-owner > .legacy-circle { --circle-size: 55px; width: 55px; height: 55px; min-height: 55px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-title { min-height: 62px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-title h2 { font-size: 25px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-list-copy strong,
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-list-copy small { font-size: 18px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-ring { width: 38px; height: 38px; flex-basis: 38px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-list-row { min-height: 77px; gap: 8px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-list-row > .lb-round { --circle-size: 70px; }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .ui-redesign .legacy-planet-actions.legacy-planet-actions--statistics { top: 235px; bottom: auto; max-height: calc(100% - 313px); width: auto; animation: legacy-planet-panel-in-mobile 180ms ease both; }
+  .ui-redesign .legacy-planet-buildings:not(.lb-is-detail) { width: auto; left: 7px; right: 7px; top: 89px; bottom: 54px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-list-row > .lb-round { --circle-size: 60px; }
+  .legacy-planet-buildings:not(.lb-is-detail) .lb-list-row { min-height: 72px; padding-left: 3px; gap: 5px; }
+}

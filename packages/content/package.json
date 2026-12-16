@@ -1,0 +1,53 @@
+{
+  "name": "@gofa/content",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/sector-config.ts",
+    "./battle-rules": "./src/rules/battle-rules.ts",
+    "./acceleration-rules": "./src/rules/slice-acceleration-1.ts",
+    "./espionage-rules": "./src/rules/espionage-rules.ts",
+    "./incoming-intel-rules": "./src/rules/slice-incoming-intel-1.ts",
+    "./galaxy-map-rules": "./src/rules/slice-galaxy-map-1.ts",
+    "./travel-rules": "./src/rules/slice-travel-2.ts",
+    "./mothership-rules": "./src/rules/slice-mothership-1.ts",
+    "./economy-rules": "./src/rules/slice-economy-1.ts",
+    "./scan-mission-evidence": "./src/rules/scan-mission-evidence-1.ts",
+    "./ship-economy-candidate": "./src/rules/ship-economy-candidate-1.ts",
+    "./ship-economy-v2-candidate": "./src/rules/ship-economy-v2-candidate-1.ts",
+    "./economy-benchmark": "./src/rules/economy-benchmark-1.ts",
+    "./economy-v2-candidate": "./src/rules/economy-v2-candidate-1.ts",
+    "./economy-v2-capacity-audit": "./src/rules/economy-v2-capacity-audit.ts",
+    "./economy-v3-rules": "./src/rules/slice-economy-3.ts",
+    "./planet-base-rules": "./src/rules/slice-planet-base-1.ts",
+    "./structure-function-rules": "./src/rules/slice-structure-function-1.ts",
+    "./resource-trade-rules": "./src/rules/resource-trade.ts",
+    "./structure-function-rules-v2": "./src/rules/slice-structure-function-2.ts",
+    "./structure-function-rules-v3": "./src/rules/slice-structure-function-3.ts",
+    "./structure-function-rules-v4": "./src/rules/slice-structure-function-4.ts",
+    "./structure-function-rules-v5": "./src/rules/slice-structure-function-5.ts",
+    "./season-xp-rules": "./src/rules/season-xp-1.ts",
+    "./carrier-rules": "./src/rules/slice-carrier-2.ts",
+    "./carrier-names": "./src/carrier-names.ts",
+    "./entity-catalog": "./src/entity-catalog.ts",
+    "./entity-catalog-factory": "./src/entity-catalog-factory.ts",
+    "./planet-base-rules-v2": "./src/rules/slice-planet-base-2.ts",
+    "./planet-base-rules-v3": "./src/rules/slice-planet-base-3.ts",
+    "./planet-base-rules-v4": "./src/rules/slice-planet-base-4.ts",
+    "./planet-base-rules-v5": "./src/rules/slice-planet-base-5.ts",
+    "./radar-upgrade-duration-rules": "./src/rules/radar-upgrade-duration-1.ts",
+    "./radar-upgrade-cost-rules": "./src/rules/radar-upgrade-cost-1.ts",
+    "./commander-skill-rules": "./src/rules/commander-skill-1.ts",
+    "./protocol-season-rules": "./src/rules/protocol-season-1.ts",
+    "./rule-catalog": "./src/rule-catalog.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

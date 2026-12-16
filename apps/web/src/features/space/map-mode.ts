@@ -3,10 +3,9 @@ import type {
   GalaxyMapSystem,
   StarSystem,
   ViewerAffiliation
-} from "#contracts";
+} from "@gofa/contracts";
+import type { MapMode } from "@gofa/domain";
 import { AFFILIATION_COLORS, AFFILIATION_LABELS } from "./affiliation-metadata.js";
-
-export type MapMode = "ownership" | "diplomacy" | "resources" | "colonization";
 
 const UNKNOWN_COLOR = "#dce7eb";
 const COLONIZATION_COLORS: Record<GalaxyMapSystem["colonization"]["band"], string> = {

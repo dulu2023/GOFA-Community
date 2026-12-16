@@ -1,0 +1,2 @@
+ALTER TABLE "fleet_order_legs" ADD COLUMN "start_progress_ppm" integer DEFAULT 0 NOT NULL;--> statement-breakpoint
+ALTER TABLE "fleet_order_legs" ADD COLUMN "end_progress_ppm" integer DEFAULT 1000000 NOT NULL;

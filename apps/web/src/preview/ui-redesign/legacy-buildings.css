@@ -1,0 +1,1422 @@
+/* Building coordinates follow the 960 × 640 original gameplay captures. */
+.legacy-panels.legacy-planet-buildings {
+  top: 10px;
+  left: auto;
+  right: 1.3%;
+  bottom: 9px;
+  width: min(66.7%, 760px);
+  --legacy-cyan: #00b4d1;
+  border-color: #a0b9b571;
+  background: radial-gradient(
+    ellipse at 52% -13%,
+    #126f96 0,
+    #003447 50%,
+    #002535 82%
+  );
+  border-radius: 18px;
+}
+.legacy-planet-buildings .lb-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 5px 7px 14px;
+  font-size: 20px;
+}
+.live-building-loading .lb-panel {
+  justify-content: flex-start;
+}
+.live-building-loading .lb-panel > p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  margin: 0;
+  color: #b8f8ff;
+  font-size: 18px;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.live-building-loading .lb-panel > p[role="status"]::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  margin-bottom: 14px;
+  border: 2px solid #1ca4bd;
+  border-top-color: #ff9700;
+  border-radius: 50%;
+  animation: live-building-spin .85s linear infinite;
+}
+.live-building-loading .lb-panel > button {
+  align-self: center;
+  min-width: 96px;
+  min-height: 38px;
+  border: 1px solid #16c4dc;
+  border-radius: 5px;
+  color: #e6ffff;
+  background: #034257;
+  cursor: pointer;
+}
+@keyframes live-building-spin {
+  to { transform: rotate(360deg); }
+}
+.lb-round-spinner {
+  width: 42%;
+  height: 42%;
+  border: 3px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: live-building-spin .7s linear infinite;
+}
+.lb-panel .lb-title {
+  min-height: 71px;
+  padding: 0 0 8px;
+  background: transparent;
+  gap: 9px;
+}
+.lb-title .legacy-title-copy {
+  flex: 1;
+}
+.lb-title .legacy-title-copy h2 {
+  font-size: 26px;
+  white-space: nowrap;
+}
+.lb-title .legacy-title-icon {
+  flex-basis: 88px;
+  width: 88px;
+}
+.lb-title::after {
+  left: 79px;
+  right: 65px;
+  bottom: 11px;
+}
+.lb-panel .lb-title > .lb-round {
+  --circle-size: 58px;
+}
+.lb-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0 5px 7px 0;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #ff9900 #001926;
+}
+.lb-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+.lb-scroll::-webkit-scrollbar-track {
+  background: #001822;
+  border: 1px solid #12738b;
+  border-radius: 8px;
+}
+.lb-scroll::-webkit-scrollbar-thumb {
+  background: #ff9700;
+  border: 2px solid #053243;
+  border-radius: 8px;
+}
+.lb-scroll--detail {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='126' height='138' viewBox='0 0 126 138'%3E%3Cpath d='M58 69h10M63 64v10' stroke='%2300758b' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: -6px 19px;
+}
+.lb-round {
+  --circle-size: 80px;
+  flex-shrink: 0;
+  transition:
+    filter 120ms,
+    transform 120ms;
+  touch-action: manipulation;
+}
+.lb-round:active {
+  transform: scale(0.94);
+}
+.lb-round.is-muted {
+  color: #5c6a6e;
+}
+.lb-round.is-muted > svg {
+  opacity: 0.54;
+}
+.lb-delete-command-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.lb-round--small {
+  --circle-size: 54px;
+}
+.legacy-planet-buildings .lb-round--danger {
+  background: radial-gradient(
+    circle,
+    #fff 0 33%,
+    #dde7e5 35%,
+    #1a0a15 39% 42%,
+    #b31547 44% 46%,
+    #284c61 48% 51%,
+    #071f2a 53% 56%,
+    transparent 58%
+  );
+}
+.legacy-planet-buildings .lb-round--ready {
+  background: radial-gradient(
+    circle,
+    #fff 0 33%,
+    #d5f6c9 35%,
+    #071a0e 39% 42%,
+    #35eb06 44% 46%,
+    #3e6f4d 48% 51%,
+    #071f2a 53% 56%,
+    transparent 58%
+  );
+}
+.legacy-planet-buildings .lb-round--accelerate {
+  background: radial-gradient(circle,#fff 0 33%,#f5edd3 35%,#111a1e 39% 42%,#ffda14 44% 46%,#536266 48% 51%,#071f2a 53% 56%,transparent 58%);
+}
+.lb-tabs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 7px;
+  padding: 1px 1px 10px;
+  border-bottom: 1px solid #00bedb;
+}
+.lb-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  color: #040d13;
+  border: 5px double #41798a;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(#fff, #effbfb);
+  box-shadow: 0 0 0 1px #40aac0;
+  padding: 0 3px;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.lb-tabs button.is-active {
+  background: linear-gradient(#ff8000, #ffbd00);
+  border-color: #05798c;
+}
+.lb-tabs--three button:last-child {
+  flex: 1.2;
+}
+.lb-tabs--scan button:last-child {
+  flex: 1.3;
+}
+.lb-panel .lb-ship-row {
+  display: grid;
+  grid-template-columns: 100px 40px 46px minmax(0, 1fr) 80px;
+  gap: 8px;
+  border-bottom: 1px solid #00b9d6;
+}
+.lb-ship-thumb {
+  width: 100px;
+  height: 70px;
+  object-fit: contain;
+}
+.lb-blueprint-thumb {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+  display: block;
+  flex: 0 0 auto;
+  transform: rotate(0deg);
+  object-position: center;
+}
+.lb-blueprint-thumb--requirement {
+  width: 40px;
+  height: 40px;
+}
+.lb-ship-stock {
+  font-weight: 400;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lb-ship-row .lb-list-copy strong,
+.lb-ship-row .lb-list-copy small {
+  white-space: normal;
+  line-height: 1.2;
+}
+.lb-ship-row .lb-list-copy small {
+  color: #fff;
+}
+.lb-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 86px;
+  isolation: isolate;
+  padding: 1px 1px 1px 6px;
+  border-bottom: 1px solid #00b9d6;
+}
+.lb-list-row::before,
+.lb-upgrade-row::before,
+.lb-stock-line::before,
+.lb-command-row::before,
+.lb-scan-line::before,
+.lb-function-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 2px;
+  right: 100px;
+  top: 43%;
+  height: 22px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #71934b42 0 12px,
+    transparent 12px 19px
+  );
+  mask-image: linear-gradient(90deg, #000 40%, transparent);
+}
+.lb-list-row::after,
+.lb-ship-row::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  background: #003144;
+  border-bottom: 1px solid #00b9d6;
+  transform: skewY(45deg);
+  transform-origin: right bottom;
+}
+.lb-ring {
+  width: 41px;
+  height: 41px;
+  border: 2px solid #00bad7;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: 0 0 41px;
+  color: #fff;
+  background: #002832;
+}
+.lb-ring--metalExtractor,
+.lb-ring--gasExtractor,
+.lb-ring--crystalExtractor {
+  border-color: #1be307;
+}
+.lb-ring--shipyard,
+.lb-ring--barracks,
+.lb-ring--scanningArray {
+  border-color: #f0004f;
+}
+.lb-ring--planetaryDefense { border-color: #c342ef; }
+.lb-ring--citadelRelicCenter { border-color: #00d7ed; }
+.lb-ring--storageTradeCenter,
+.lb-ring--laboratory {
+  border-color: #ff9900;
+}
+.lb-list-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 5px 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  gap: 5px;
+}
+.lb-list-copy strong {
+  font-size: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.lb-list-copy small {
+  color: #00e5ff;
+  font-size: 19px;
+}
+.lb-list-copy.is-locked { opacity: .42; cursor: not-allowed; }
+.lb-new-row {
+  color: #fff600;
+}
+.lb-new-row .lb-ring {
+  border-color: #e6ed00;
+}
+.lb-new-row .lb-list-copy strong,
+.lb-new-row .lb-list-copy small {
+  color: #ffff00;
+}
+.lb-list-meter {
+  width: 21%;
+  height: 20px;
+  padding: 5px;
+  flex-shrink: 1;
+  border: 1px solid #00cce4;
+  border-radius: 10px;
+  background: #001b25;
+}
+.lb-list-meter i {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  background: #ff9200;
+  box-shadow: 0 0 12px 4px #ff6a00a8;
+}
+.lb-list-meter.is-ready i {
+  background: #4eff00;
+  box-shadow: 0 0 12px 4px #26ff0099;
+}
+.lb-catalog-row {
+  min-height: 86px;
+}
+.lb-band {
+  margin: 13px 0 0;
+  padding: 8px 7px;
+  font-size: 19px;
+  font-weight: 400;
+  color: #00e6fa;
+  background: linear-gradient(90deg, #12577388, transparent 92%);
+  border-bottom: 1px solid #00a6c1;
+}
+.lb-upgrade-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 95px;
+  padding: 0 5px 10px;
+}
+.lb-upgrade-row > span:first-child {
+  flex: 0 0 104px;
+}
+.lb-upgrade-row > span:nth-last-child(2) {
+  margin-left: auto;
+}
+.lb-level {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: start center;
+  width: 69px;
+  height: 63px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px #009abc);
+}
+.lb-level::before {
+  content: "";
+  position: absolute;
+  inset: 4px 3px;
+  z-index: -1;
+  background: #003b52;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.lb-level::after {
+  content: "";
+  position: absolute;
+  inset: 7px 7px 9px;
+  z-index: -1;
+  background: linear-gradient(#00e90b, #03ff00 65%, #008c10);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.lb-level b {
+  color: #03140a;
+  margin-top: 10px;
+  font-size: 22px;
+  font-weight: 400;
+}
+.lb-quote {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 59px;
+  align-items: center;
+  border-bottom: 1px solid #00b9d6;
+  padding-bottom: 8px;
+}
+.lb-quote > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 5px;
+}
+.lb-quote > span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -1px;
+  height: 35px;
+  border-right: 1px solid #00c5dd;
+  transform: skewX(-44deg);
+}
+.lb-quote svg {
+  flex-shrink: 0;
+}
+.lb-quote b {
+  font-size: 19px;
+  font-weight: 400;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.lb-description {
+  color: #00dcf5;
+  margin: 16px 6px;
+  line-height: 1.5;
+}
+.lb-demolish {
+  border-bottom: 1px solid #00bbd5;
+  padding-top: 10px;
+}
+.lb-demolish p {
+  margin: 0 5px;
+  color: #00e1fa;
+  line-height: 1.5;
+  max-width: calc(100% - 145px);
+}
+.lb-demolish .lb-command-row {
+  margin-top: -24px;
+}
+.lb-command-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 74px;
+}
+.lb-command-row > :first-child {
+  margin-right: auto;
+}
+.lb-muted,
+.lb-requirement {
+  color: #879ba3;
+}
+.lb-requirement {
+  margin: 9px 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.lb-max-level {
+  margin: 22px 6px;
+  color: #00e5ff;
+}
+.lb-info-line,
+.lb-resource-info p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 8px;
+  margin: 0;
+}
+.lb-info-line b,
+.lb-resource-info b {
+  font-weight: 400;
+  color: #fff;
+  text-align: right;
+}
+.lb-resource-info h4 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-weight: 400;
+  margin: 14px 8px 0;
+  color: #00dbee;
+}
+.lb-resource-info p {
+  font-size: 18px;
+  color: #00c6df;
+}
+.lb-stock-line {
+  position: relative;
+  isolation: isolate;
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 5px 5px 0 17px;
+  border-bottom: 1px solid #00b8d5;
+}
+.lb-stock-line > b,
+.lb-stock-line > strong {
+  font-size: 20px;
+  font-weight: 400;
+}
+.lb-stock-line .lb-round {
+  margin-left: auto;
+}
+.lb-unit-badge {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 45px;
+  flex: 0 0 43px;
+  background: #ff9a00;
+  color: #014862;
+  clip-path: polygon(8% 0, 90% 0, 100% 58%, 50% 100%, 0 58%);
+}
+.lb-production-command {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 9px 1px;
+  min-height: 100px;
+}
+.lb-quantity {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.lb-quantity>input[type="range"] {
+  width: 100%;
+  min-width: 30px;
+  flex: 1;
+  height: 19px;
+  appearance: none;
+  border: 1px solid #00c7df;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#ff9200 var(--quantity-fill,0%),#002130 var(--quantity-fill,0%)) center/100% 9px no-repeat,#002130;
+  box-shadow: inset 0 2px 2px #0008;
+}
+.lb-quantity>input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 6px double #207d93;
+  background: radial-gradient(circle, #fff 0 40%, #001019 44% 51%, #c6eef3 54%);
+  box-shadow: 0 0 0 6px #73949650;
+}
+.lb-quantity>input[type="range"]::-moz-range-thumb {
+  width: 27px;
+  height: 27px;
+  border: 5px double #207d93;
+  border-radius: 50%;
+  background: #fff;
+}
+.lb-number {
+  width: 65px;
+  min-width: 50px;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  text-align: center;
+  appearance: textfield;
+}
+.lb-production-requirements{display:flex;align-items:center;gap:10px;min-height:90px;border-bottom:1px solid #00b8d4;position:relative;isolation:isolate}
+.lb-production-requirements::before{content:"";position:absolute;inset:44% 0 29%;z-index:-1;background:repeating-linear-gradient(132deg,#c6c35b20 0 12px,transparent 12px 18px)}
+.lb-production-requirements h3{color:#00c9e9;font-size:inherit;font-weight:400;margin:0;white-space:nowrap}
+.lb-production-requirements>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-width:0}
+.lb-production-requirements>div>span{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+.lb-production-requirements>div>span>svg{flex-shrink:0;color:white}
+.lb-production-requirements>div>span>span{white-space:nowrap;line-height:1.1}
+.lb-production-requirements small{display:block;margin-top:4px;font-size:inherit}
+.lb-production-requirements .is-met{color:#32f800}.lb-production-requirements .is-unmet{color:#ff3535}
+.lb-round--ready>svg{stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}
+.lb-stock-line>.lb-round:first-child{margin-left:0;flex-shrink:0}
+@media(max-width:600px){.lb-production-requirements{gap:5px;font-size:12px}.lb-production-requirements>div{gap:6px}.lb-production-requirements>div>span{gap:5px}.lb-production-requirements>div>span>svg{width:27px;height:27px}}
+.lb-number::-webkit-inner-spin-button {
+  appearance: none;
+}
+.lb-research-level {
+  flex: 1;
+  padding-left: 15px;
+}
+.lb-research-level b {
+  color: #30f02a;
+  margin-left: 16px;
+}
+.lb-function-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 86px;
+  position: relative;
+  isolation: isolate;
+  padding-left: 10px;
+  border-bottom: 1px solid #008ca86b;
+}
+.lb-function-row .lb-unit-badge {
+  width: 39px;
+  flex-basis: 39px;
+  height: 40px;
+}
+.lb-tech-slot {
+  width: 136px;
+  flex: 0 0 136px;
+  height: 39px;
+  border-radius: 22px;
+  border: 1px solid #00617e;
+  background: linear-gradient(155deg,#031c30,#002132);
+  box-shadow: inset 0 2px 0 #07475d, inset 0 -2px 0 #06435c,0 0 0 1px #001624;
+  color: #00b8d5;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 11px 2px 3px;
+  position:relative;
+}
+.lb-tech-slot.is-empty {
+  background:linear-gradient(155deg,#031c30,#002132);
+}
+.lb-tech-slot.is-locked { opacity:.5; border-color:#075064; }
+.lb-tech-slot-lock { flex:1; text-align:center; color:#56a1ad; font-size:14px; white-space:nowrap; }
+.legacy-planet-buildings .lb-technology-row .lb-list-copy:disabled { cursor:default; opacity:.65; }
+.lb-tech-slot-icon,.lb-technology-icon { display:flex; align-items:center; justify-content:center; width:29px; height:26px; flex:0 0 29px; border:1px solid #00aac1; border-radius:50%; color:#e5f3f5; }
+.lb-tech-slot .lb-tech-slot-icon { width:32px;height:29px;flex-basis:32px;border-color:#006d87;box-shadow:inset 0 0 0 1px #003447;background:#001b2d; }
+.lb-tech-slot .lb-tech-slot-icon img,.lb-tech-slot .lb-tech-slot-icon svg { display:block; margin:0; width:25px; height:25px; flex:none; transform:none; }
+/* The orange blueprint badge is a span wrapping the SVG UnitBadge.  Keep the
+   wrapper in the same centered box as the other slot glyphs; relying on the
+   span's inline baseline leaves the badge visibly high/low inside the circle. */
+.lb-tech-slot .lb-tech-slot-icon > .legacy-campaign-unit-badge {
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:26px;
+  flex:0 0 25px;
+  line-height:0;
+}
+.lb-tech-slot .lb-tech-slot-icon > .legacy-campaign-unit-badge > svg {
+  display:block;
+  width:25px;
+  height:27px;
+  margin:0;
+  /* UnitBadge's asymmetric shield silhouette has a 2px visual left bias
+     at this small size; align its painted center with the circular bezel. */
+  transform:translateX(1px);
+}
+.lb-technology-icon > .legacy-campaign-unit-badge {
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:26px;
+  flex:0 0 24px;
+  line-height:0;
+}
+.lb-technology-icon > .legacy-campaign-unit-badge > svg {
+  display:block;
+  width:24px;
+  height:26px;
+  margin:0;
+  transform:translateX(1px);
+}
+.lb-tech-slot-level { flex:1; text-align:center; font-size:20px; line-height:1; color:#00c6e1; }
+.lb-tech-slot-icon svg,.lb-tech-slot-icon img,.lb-technology-icon svg,.lb-technology-icon img { width:24px; height:24px; object-fit:contain; }
+.lb-tech-slot-meter { flex:1; min-width:0; position:relative; padding-bottom:5px; text-align:left; font-size:14px; line-height:16px; }
+.lb-tech-slot-meter::after,.lb-tech-slot-meter i { position:absolute; bottom:0; left:0; height:3px; background:#00bcd7; }
+.lb-tech-slot-meter i { box-shadow:0 0 4px #00b8d588; }
+.lb-tech-slot-meter::after { content:""; width:100%; opacity:.22; }
+.legacy-planet-buildings .lb-technology-row { min-height:64px; gap:18px; padding:7px 5px; }
+.legacy-planet-buildings .lb-technology-row .lb-list-copy strong { font-size:22px; font-weight:400; letter-spacing:.035em; }
+.legacy-planet-buildings .lb-technology-row .lb-list-copy small { color:#00d1ed; font-size:18px; margin-top:3px; }
+.legacy-planet-buildings .lb-technology-row .lb-list-copy small.lb-tech-complete { color:#2df000; }
+.legacy-planet-buildings .lb-technology-row .lb-round { --circle-size:58px; flex-shrink:0; }
+.legacy-planet-buildings .lb-technology-slot-row { min-height:58px; gap:14px; padding:4px 5px; border-bottom-color:#00647d29; }
+.legacy-planet-buildings .lb-technology-slot-row::before { background:repeating-linear-gradient(-45deg,#32643845 0 12px,transparent 12px 19px); height:14px; top:52%; right:20%; }
+.legacy-planet-buildings .lb-technology-list .lb-band { background:linear-gradient(135deg,#00678744,transparent 60%); border-bottom-color:#008bad; }
+.lb-technology-catalog-row .lb-technology-icon { margin:0 5px; border-color:#bedde5; }
+@media (max-height:600px) and (min-width:601px) {
+  .legacy-planet-buildings .lb-technology-list .lb-band { min-height:24px; margin:4px 0; padding:3px 5px; font-size:13px; line-height:18px; }
+  .legacy-planet-buildings .lb-technology-row { min-height:43px; gap:12px; padding:2px 3px; }
+  .legacy-planet-buildings .lb-technology-row .lb-list-copy { padding:2px 0; }
+  .legacy-planet-buildings .lb-technology-row .lb-list-copy strong { font-size:18px; line-height:21px; }
+  .legacy-planet-buildings .lb-technology-row .lb-list-copy small { font-size:16px; line-height:19px; margin-top:0; }
+  .legacy-planet-buildings .lb-technology-row .lb-round { --circle-size:42px; }
+  .legacy-planet-buildings .lb-tech-slot { width:128px; flex-basis:128px; height:38px; padding:2px 11px 2px 3px; gap:7px; }
+  .legacy-planet-buildings .lb-tech-slot .lb-tech-slot-icon { width:34px; height:30px; flex-basis:34px; }
+  .legacy-planet-buildings .lb-tech-slot-meter { font-size:16px;line-height:19px;padding-bottom:5px; }
+  .legacy-planet-buildings .lb-technology-row::before { height:13px; }
+}
+.lb-job {
+  padding: 11px 0 13px;
+  border-bottom: 1px solid #00b9d6;
+}
+.lb-job-line {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 80px;
+  align-items: end;
+  gap: 16px;
+}
+.lb-job-meter {
+  text-align: center;
+  padding-bottom: 22px;
+}
+.lb-job-meter time {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+.lb-job-meter [role="progressbar"] {
+  height: 22px;
+  border-radius: 12px;
+  border: 1px solid #00cce5;
+  padding: 6px;
+  background: #001a26;
+}
+.lb-job-meter i {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  background: #ff9000;
+  box-shadow: 0 0 10px 4px #ff800088;
+}
+.lb-job.is-ready .lb-job-meter i {
+  background: #57ff00;
+  box-shadow: 0 0 10px 4px #33ff0088;
+}
+.lb-job-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 2px 12px 0;
+  color: #00e2fa;
+  font-size: 15px;
+}
+.lb-relic-job{padding-top:16px}
+.lb-relic-job .lb-job-meter i{background:#ff8d00;box-shadow:none}
+.lb-relic-job.is-ready .lb-job-meter i{background:#29ed17}
+.lb-relic-job .lb-job-meter [role="progressbar"]{height:20px;padding:7px}
+.lb-relic-job-meta{display:flex;align-items:center;gap:16px;margin:24px 0 8px;padding:6px 8px;color:white;font-size:clamp(12px,1.6vw,22px);background:repeating-linear-gradient(132deg,transparent 0 13px,#6e99552c 13px 26px) left center/100% 24px no-repeat}
+.lb-relic-job-meta>span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lb-relic-job-meta>span:last-child{margin-left:auto;border-left:1px solid #6cabb9;padding-left:12px}
+.lb-relic-job-meta svg{color:#ffc42c;flex-shrink:0}
+.lb-relic-job-meta b{min-width:24px}
+.lb-relic-job button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:700px){.lb-relic-job-meta{flex-wrap:wrap;gap:8px}.lb-relic-job-meta>span:last-child{margin-left:0}}
+.lb-scan-line {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 90px;
+}
+.lb-scan-line b {
+  font-weight: 400;
+  margin-left: auto;
+}
+.lb-scan-line .lb-unit-badge + span {
+  font-size: 16px;
+}
+.lb-text-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #009bb7;
+  border-radius: 5px;
+  background: #004359;
+  color: #e5fbff;
+}
+.lb-trade-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 53px;
+  color: #00e4fa;
+}
+.lb-trade-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.lb-trade-options > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lb-trade-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 9px;
+  border: 1px solid #00b3cb;
+  border-radius: 30px;
+  background: #002536;
+  color: #8da5aa;
+}
+.lb-trade-options button[aria-checked="true"] {
+  color: #fff;
+}
+.lb-trade-options b {
+  flex: 1;
+  font-size: 19px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.lb-checkbox {
+  width: 33px;
+  height: 33px;
+  flex: 0 0 33px;
+  border: 5px double #008da9;
+  border-radius: 4px;
+  background: #eaf8fc;
+  color: #00232b;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 6px #6ca5b24a;
+}
+.lb-trade > .lb-quantity {
+  margin: 10px auto 0;
+  width: 80%;
+}
+.lb-trade .lb-number {
+  display: none;
+}
+.lb-trade .lb-info-line {
+  justify-content: center;
+  gap: 65px;
+}
+.lb-confirm {
+  position: absolute;
+  z-index: 10;
+  inset: 115px 12px auto;
+  border: 2px solid #00bed7;
+  border-radius: 14px;
+  background: #003346;
+  box-shadow: 0 0 0 700px #00101cc9;
+  padding: 16px;
+}
+.lb-confirm h3 {
+  font-size: 21px;
+  font-weight: 400;
+  margin: 0 0 18px;
+}
+.lb-confirm p {
+  color: #00e0f0;
+}
+.lb-panel .command-toast {
+  position: absolute;
+  top: auto;
+  max-width: none;
+  z-index: 15;
+  bottom: 18px;
+  left: 15px;
+  right: 15px;
+  width: auto;
+  transform: none;
+  border: 1px solid #23d4e9;
+  border-radius: 9px;
+  padding: 14px;
+  color: #fff;
+  background: #022d3aee;
+  box-shadow: 0 5px 18px #0008;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.lb-planet-hud {
+  position: absolute;
+  z-index: 3;
+  left: 27px;
+  top: 17px;
+  display: flex;
+  flex-direction: column;
+  text-shadow: 0 1px 3px #000;
+}
+.lb-planet-hud > strong {
+  font-size: 20px;
+  font-weight: 400;
+}
+.lb-planet-hud > small {
+  font-size: 14px;
+  margin: 4px 0 2px;
+}
+.lb-planet-hud > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 29px;
+}
+.lb-planet-hud > span small {
+  color: #00d1e7;
+  font-size: 14px;
+}
+.lb-planet-hud > span b {
+  font-size: 20px;
+  font-weight: 400;
+}
+.lb-model-scene {
+  position: absolute;
+  z-index: 2;
+  left: -1%;
+  top: 30%;
+  width: 34%;
+  bottom: 10%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.lb-model-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 20% -5% -20%;
+  background: radial-gradient(ellipse at center, #335352 0, transparent 65%);
+  transform: rotate(-12deg);
+}
+.lb-model-scene img {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px #0008);
+}
+.ui-redesign__workspace:has(.lb-has-model) .ui-redesign__planet {
+  opacity: 0;
+}
+.lb-reopen { position: absolute; right: 18px; top: 23%; z-index: 4; }
+.lb-unit-badge:has(.legacy-campaign-unit-badge) { background: none; clip-path: none; }
+.lb-unit-badge .legacy-campaign-unit-badge { display: grid; place-items: center; width: 43px; height: 45px; }
+.lb-unit-badge .legacy-campaign-unit-badge > svg { width: 38px; height: 42px; }
+@media (min-width: 1200px) {
+  .lb-model-scene {
+    left: 4%;
+    width: calc(100% - 820px);
+    min-width: 30%;
+  }
+}
+@media (max-width: 850px) {
+  .legacy-panels.legacy-planet-buildings {
+    width: 70%;
+    right: 1%;
+  }
+  .lb-panel .lb-title {
+    min-height: 60px;
+  }
+  .lb-title .legacy-title-copy h2 {
+    font-size: 22px;
+  }
+  .lb-title .legacy-title-icon {
+    flex-basis: 60px;
+    width: 60px;
+  }
+  .lb-title::after {
+    left: 55px;
+  }
+  .legacy-planet-buildings .lb-panel {
+    font-size: 16px;
+  }
+  .lb-round {
+    --circle-size: 64px;
+  }
+  .lb-round--small {
+    --circle-size: 46px;
+  }
+  .lb-list-copy strong {
+    font-size: 17px;
+  }
+  .lb-list-copy small {
+    font-size: 16px;
+  }
+  .lb-list-row {
+    min-height: 77px;
+    gap: 5px;
+  }
+  .lb-tabs button {
+    font-size: 17px;
+    min-height: 39px;
+  }
+  .lb-panel .lb-ship-row {
+    grid-template-columns: 64px 34px 38px minmax(0, 1fr) 64px;
+    gap: 4px;
+  }
+  .lb-ship-thumb {
+    width: 64px;
+    height: 55px;
+  }
+  .lb-ship-row .lb-unit-badge,
+  .lb-ship-row .lb-unit-badge .legacy-campaign-unit-badge {
+    width: 35px;
+  }
+  .lb-upgrade-row > span:first-child {
+    flex-basis: auto;
+  }
+  .lb-demolish p {
+    max-width: none;
+  }
+  .lb-demolish .lb-command-row {
+    margin-top: 0;
+  }
+  .lb-quote b {
+    font-size: 15px;
+  }
+  .lb-quote svg {
+    width: 24px;
+  }
+  .lb-planet-hud {
+    left: 15px;
+  }
+  .lb-planet-hud > span {
+    gap: 4px;
+  }
+  .lb-planet-hud > span b {
+    font-size: 16px;
+  }
+  .lb-planet-hud > span small {
+    font-size: 12px;
+  }
+  .lb-job-line {
+    grid-template-columns: 64px minmax(0, 1fr) 64px;
+    gap: 5px;
+  }
+  .lb-stock-line {
+    gap: 7px;
+    padding-left: 5px;
+  }
+  .lb-stock-line > b,
+  .lb-stock-line > strong {
+    font-size: 17px;
+  }
+  .lb-scan-line {
+    gap: 3px;
+  }
+  .lb-scan-line .lb-unit-badge + span {
+    display: none;
+  }
+  .lb-trade-options {
+    gap: 16px;
+  }
+  .lb-trade-options b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .lb-panel .lb-ship-row {
+    grid-template-columns: 54px 28px minmax(0, 1fr) 46px;
+    grid-template-areas: "ship badge copy action" "stock badge copy action";
+    row-gap: 0;
+    padding-block: 7px;
+  }
+  .lb-ship-thumb {
+    grid-area: ship;
+    width: 54px;
+    height: 39px;
+  }
+  .lb-ship-stock { grid-area: stock; font-size: 13px; }
+  .lb-ship-row > .lb-unit-badge { grid-area: badge; width: 28px; }
+  .lb-ship-row > .lb-list-copy { grid-area: copy; gap: 3px; }
+  .lb-ship-row > .lb-round { grid-area: action; }
+  .lb-ship-row .lb-list-copy small { font-size: 12px; }
+  .lb-ship-row .lb-unit-badge .legacy-campaign-unit-badge { width: 27px; }
+  .lb-ship-row .lb-unit-badge .legacy-campaign-unit-badge > svg { width: 25px; }
+  .legacy-panels.legacy-planet-buildings {
+    left: 7px;
+    right: 7px;
+    width: auto;
+    top: 89px;
+    bottom: 54px;
+  }
+  .lb-planet-hud {
+    top: 0;
+    left: 15px;
+    right: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 7px;
+  }
+  .lb-planet-hud > strong {
+    grid-column: 1 / 3;
+    font-size: 17px;
+  }
+  .lb-planet-hud > small {
+    grid-column: 3;
+    text-align: right;
+  }
+  .lb-planet-hud > span {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    grid-template-rows: 17px 19px;
+    gap: 0 3px;
+    height: 39px;
+  }
+  .lb-planet-hud > span svg {
+    grid-row: 1 / 3;
+    width: 24px;
+  }
+  .lb-planet-hud > span b {
+    grid-column: 2;
+    font-size: 14px;
+  }
+  .lb-model-scene {
+    display: none;
+  }
+  .lb-panel .lb-title {
+    min-height: 55px;
+  }
+  .lb-title .legacy-title-copy h2 {
+    font-size: 20px;
+  }
+  .lb-panel .lb-title > .lb-round {
+    --circle-size: 46px;
+  }
+  .lb-title .legacy-title-icon {
+    flex-basis: 49px;
+    width: 49px;
+    padding-right: 2px;
+  }
+  .lb-title::after {
+    left: 45px;
+    right: 47px;
+    height: 33px;
+  }
+  .lb-title .legacy-title-icon::after {
+    inset: 9px 1px 0 -14px;
+  }
+  .lb-list-row {
+    min-height: 72px;
+    padding-left: 3px;
+    gap: 5px;
+  }
+  .lb-list-copy strong {
+    font-size: 16px;
+  }
+  .lb-list-copy small {
+    font-size: 15px;
+  }
+  .lb-ring {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  .lb-ring svg {
+    width: 23px;
+  }
+  .lb-round {
+    --circle-size: 55px;
+  }
+  .lb-round > svg {
+    width: 24px;
+  }
+  .lb-round--small {
+    --circle-size: 44px;
+  }
+  .lb-list-meter {
+    position: absolute;
+    width: 70px;
+    right: 115px;
+    top: 47px;
+    height: 10px;
+    padding: 3px;
+  }
+  .lb-tabs {
+    gap: 5px;
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+  .lb-tabs button {
+    min-height: 37px;
+    font-size: 15px;
+    border-width: 4px;
+  }
+  .lb-upgrade-row {
+    min-height: 78px;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .lb-level {
+    width: 48px;
+    height: 53px;
+  }
+  .lb-level b {
+    font-size: 17px;
+  }
+  .lb-quote {
+    min-height: 54px;
+  }
+  .lb-quote > span {
+    flex-direction: column;
+    gap: 0;
+    padding: 0 3px;
+  }
+  .lb-quote svg {
+    width: 25px;
+    height: 26px;
+  }
+  .lb-quote b {
+    font-size: 13px;
+  }
+  .lb-quote > span:not(:last-child)::after {
+    height: 24px;
+    top: 18px;
+    right: -1px;
+    transform: none;
+    opacity: 0.4;
+  }
+  .lb-description,
+  .lb-demolish p {
+    font-size: 15px;
+  }
+  .lb-command-row {
+    min-height: 65px;
+    font-size: 15px;
+  }
+  .lb-production-command {
+    gap: 3px;
+    min-height: 80px;
+    padding-block: 6px;
+  }
+  .lb-quantity {
+    gap: 3px;
+  }
+  .lb-quantity .lb-round {
+    --circle-size: 49px;
+  }
+  .lb-quantity input[type="range"] {
+    min-width: 24px;
+    height: 16px;
+  }
+  .lb-quantity>input[type="range"]::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    border-width: 5px;
+    box-shadow: 0 0 0 4px #73949650;
+  }
+  .lb-number {
+    width: 46px;
+    min-width: 35px;
+    font-size: 15px;
+  }
+  .lb-stock-line {
+    min-height: 68px;
+    gap: 7px;
+  }
+  .lb-stock-line > b,
+  .lb-stock-line > strong {
+    font-size: 15px;
+  }
+  .lb-unit-badge {
+    width: 33px;
+    flex-basis: 33px;
+    height: 37px;
+  }
+  .lb-unit-badge svg {
+    width: 25px;
+  }
+  .lb-function-row {
+    gap: 7px;
+    min-height: 74px;
+    padding-left: 2px;
+  }
+  .lb-function-row .lb-list-copy small {
+    font-size: 13px;
+  }
+  .lb-function-row .lb-list-copy strong {
+    font-size: 15px;
+  }
+  .lb-tech-slot {
+    width: 116px;
+    flex-basis: 116px;
+    height: 38px;
+    gap: 4px;
+    padding-right: 8px;
+  }
+  .legacy-planet-buildings .lb-technology-row { min-height:53px; gap:10px; padding:5px 2px; }
+  .legacy-planet-buildings .lb-technology-row .lb-list-copy strong { font-size:18px; }
+  .legacy-planet-buildings .lb-technology-row .lb-list-copy small { font-size:16px; }
+  .legacy-planet-buildings .lb-technology-row .lb-round { --circle-size:45px; }
+  .lb-tech-slot-meter { font-size:12px; }
+  .lb-tech-slot-icon { width:22px; height:22px; flex-basis:22px; }
+  .lb-tech-slot-icon svg,.lb-tech-slot-icon img { width:20px; height:20px; }
+  .lb-job-line {
+    grid-template-columns: 55px minmax(0, 1fr) 55px;
+    gap: 5px;
+  }
+  .lb-job-meter {
+    padding-bottom: 17px;
+  }
+  .lb-job-meter time {
+    font-size: 18px;
+  }
+  .lb-job-meta {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .lb-trade-options {
+    gap: 17px;
+  }
+  .lb-trade-options button {
+    padding: 0 5px;
+    gap: 4px;
+    height: 45px;
+  }
+  .lb-trade-options b {
+    font-size: 13px;
+  }
+  .lb-trade-options svg {
+    width: 24px;
+  }
+  .lb-checkbox {
+    width: 25px;
+    height: 26px;
+    flex-basis: 25px;
+    border-width: 4px;
+    box-shadow: 0 0 0 3px #6ca5b24a;
+  }
+  .lb-checkbox svg {
+    width: 17px;
+  }
+  .lb-info-line,
+  .lb-resource-info p {
+    font-size: 15px;
+  }
+  .lb-confirm {
+    inset: 95px 8px auto;
+    padding: 12px;
+  }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  .lb-panel .lb-title {
+    min-height: 48px;
+    padding-bottom: 4px;
+  }
+  .lb-panel .lb-title > .lb-round {
+    --circle-size: 44px;
+  }
+  .lb-tabs {
+    padding-bottom: 7px;
+  }
+  .lb-tabs button {
+    min-height: 34px;
+    font-size: 15px;
+  }
+  .lb-stock-line {
+    min-height: 56px;
+  }
+  .lb-job {
+    padding-block: 7px;
+  }
+  .lb-job-line {
+    grid-template-columns: 50px minmax(0, 1fr) 50px;
+    gap: 4px;
+  }
+  .lb-job-line > .lb-round {
+    --circle-size: 50px;
+  }
+  .lb-job-meter {
+    padding-bottom: 14px;
+  }
+  .lb-job-meter time {
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+  .lb-job-meta {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-round {
+    transition: none;
+  }
+}
+
+/* Fortress shares the building panel shell, typography and controls. */
+.lb-relic-start{display:flex;align-items:center;justify-content:space-between;padding:12px 2%;gap:16px}
+.lb-relic-job.is-ready .lb-round--danger{visibility:hidden}
+.lb-relic-job.is-ready .lb-relic-job-meta>span:first-child{flex:1;border:0}
+.lb-building-glyph-original{display:block;object-fit:contain;image-rendering:auto}

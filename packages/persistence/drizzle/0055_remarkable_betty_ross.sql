@@ -1,0 +1,3 @@
+CREATE INDEX "fleet_orders_fleet_active_idx" ON "fleet_orders" USING btree ("fleet_id","status") WHERE "fleet_orders"."status" in ('scheduled', 'resolving');--> statement-breakpoint
+CREATE INDEX "fleets_owner_status_stationed_idx" ON "fleets" USING btree ("owner_id","status","stationed_planet_id");--> statement-breakpoint
+CREATE INDEX "scan_missions_fleet_active_idx" ON "scan_missions" USING btree ("fleet_id","status") WHERE "scan_missions"."status" in ('outbound', 'executing', 'returning');

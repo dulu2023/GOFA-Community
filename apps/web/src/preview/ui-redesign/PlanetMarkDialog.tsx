@@ -1,0 +1,7 @@
+import {PlanetOrderGlyph} from './PlanetOrderGlyph.js';
+import type {usePlanetMarkers} from './usePlanetMarkers.js';
+import type {usePlanetBookmarks} from './usePlanetBookmarks.js';
+export function PlanetMarkDialog({planet,markers,bookmarks,onClose}:{planet:{id:string;name:string};markers:ReturnType<typeof usePlanetMarkers>;bookmarks:ReturnType<typeof usePlanetBookmarks>;onClose():void}){
+ const shared=markers.marks.find(m=>m.planetId===planet.id),personal=bookmarks.rows.some(b=>b.planetId===planet.id&&b.bookmarked),busy=markers.pending||bookmarks.pending;
+ return <div className="topbar-dialog-shade"><section className="topbar-small-dialog planet-mark-dialog" role="dialog" aria-modal="true" aria-label="星球标记"><h3>{planet.name} · 添加标记</h3>{(['attack','defend','personal'] as const).filter(kind=>kind==='personal'||markers.canManage).map(kind=>{const selected=kind==='personal'?personal:shared?.kind===kind;return <button key={kind} className="planet-mark-choice" disabled={busy} aria-pressed={selected} onClick={async()=>{const done=kind==='personal'?await bookmarks.setBookmarked(planet.id,!personal):await markers.write(planet.id,selected?null:kind);if(done)onClose();}}><PlanetOrderGlyph kind={kind}/><span>{kind==='attack'?'进攻':kind==='defend'?'防守':'个人'}<small>{selected?'已标记 · 再点取消':kind==='personal'?'仅自己可见':'全联盟可见'}</small></span></button>;})}{markers.error||bookmarks.error?<p role="alert">{markers.error||bookmarks.error}</p>:null}<button className="topbar-text-button" disabled={busy} onClick={onClose}>关闭</button></section></div>;
+}

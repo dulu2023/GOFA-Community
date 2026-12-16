@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "fleet_orders_fleet_kind_idx" ON "fleet_orders" USING btree ("fleet_id","kind");

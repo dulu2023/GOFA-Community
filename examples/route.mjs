@@ -1,5 +1,5 @@
-import { quadraticArc } from "../dist/apps/web/src/features/fleet-movement/route-geometry.js";
-import { formatRemainingDuration } from "../dist/apps/web/src/features/fleet-movement/movement-time.js";
+import { quadraticArc } from "../apps/web/src/features/fleet-movement/route-geometry.ts";
+import { formatRemainingDuration } from "../apps/web/src/features/fleet-movement/movement-time.ts";
 
 const origin = { x: 80, y: 180 };
 const destination = { x: 720, y: 320 };

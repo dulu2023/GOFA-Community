@@ -1,0 +1,9 @@
+.original-hud-portrait{position:relative;display:block;width:104px;height:86px;isolation:isolate}
+.original-hud-portrait__halo{position:absolute;z-index:-1;inset:2px 8px 0;border-radius:50%;background:radial-gradient(circle,#d6e4d429 0 46%,transparent 47% 49%,#e4e8cf66 50% 52%,transparent 53% 59%,#ccd6c839 60% 69%,transparent 70%);opacity:.8}
+.original-hud-portrait__halo::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 8deg,#e6edd14d 0 44deg,transparent 44deg 56deg,#e6edd14d 56deg 122deg,transparent 122deg 136deg,#e6edd14d 136deg 217deg,transparent 217deg 231deg,#e6edd14d 231deg 293deg,transparent 293deg 308deg,#e6edd14d 308deg 352deg,transparent 352deg);mask:radial-gradient(circle,transparent 58%,#000 60% 70%,transparent 72%)}
+.original-hud-portrait .legacy-avatar{position:relative;width:100%;height:100%;margin:0;object-fit:contain}
+.original-hud-portrait--advisor{width:77px;height:92px;margin-top:20px}
+.legacy-experience.original-experience{position:relative;overflow:hidden;background:#00222d;height:9px;border:1px solid #19c9e4;box-shadow:inset 0 1px 3px #000;border-radius:0;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.original-experience>i{display:block;height:100%;background:repeating-linear-gradient(90deg,transparent 0 7px,#003d3355 7px 9px),linear-gradient(#057913,#66f400 45%,#23b200 60%,#065d13);transition:width .28s ease-out}
+@media(max-width:900px){.original-hud-portrait{width:78px;height:66px}.original-hud-portrait--advisor{width:60px;height:72px;margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.original-experience>i{transition:none}}

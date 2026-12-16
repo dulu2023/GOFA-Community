@@ -1,0 +1,52 @@
+/* Shared full-screen chrome, compact fleet-style rows and controls. */
+.ui-redesign .legacy-panels--mothership{position:fixed;inset:12px 16px;width:auto;height:auto;max-height:none}
+.ui-redesign .live-mothership{font:400 16px/1.4 Arial,"Microsoft YaHei",sans-serif}
+.live-mothership>.live-operations-body{padding:12px 24px}
+.live-mothership>.live-operations-body:not(.live-mothership-overview){width:min(100%,820px);box-sizing:border-box;align-self:center}
+.live-mothership .live-mothership-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);gap:32px;align-items:center}
+.live-mothership-overview-scene{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center}
+.live-mothership-orbits{display:none}
+.live-mothership-hero{display:flex;align-items:center;gap:18px;min-height:90px;padding:12px 0;border-bottom:1px solid #259ab366}
+.live-mothership-hero>svg{color:#e5f6fa;flex-shrink:0}.live-mothership-hero>div{display:grid;gap:4px}
+.live-mothership-hero strong{font-size:22px;font-weight:400}.live-mothership-hero small{color:#16dff5;font-size:14px}
+.live-mothership-overview-scene .live-mothership-hero{flex-direction:column;gap:12px;border:0;text-align:center}
+.live-mothership-overview-scene .live-mothership-hull{width:clamp(180px,27vw,360px);height:auto;filter:drop-shadow(0 8px 12px #0006)}
+.live-mothership-status{width:min(100%,380px);margin:12px 0 0;font-size:15px}
+.live-mothership-status>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #259ab344}
+.live-mothership-status dt{color:#16dff5}.live-mothership-status dd{margin:0;text-align:right}
+.live-mothership-overview-scene>.live-mothership-command{max-width:380px}
+.live-mothership h3{font-size:18px;font-weight:400;color:#f5fbfc;padding:8px 0;margin:14px 0 6px;border-bottom:1px solid #259ab3}
+.live-mothership h4{font-size:16px;font-weight:400;margin:12px 0 6px}
+.live-mothership-overview-menu{min-width:0}.live-mothership-overview-menu>h3{margin-top:0}
+.live-mothership-module{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:8px 2px;text-align:left;border:0;border-bottom:1px solid #259ab366;background:transparent;color:#f5fbfc;font:inherit;cursor:pointer}
+.live-mothership-module>svg{color:#e5f6fa;width:32px;height:32px;flex-shrink:0}
+.live-mothership-module-copy{flex:1;display:grid;gap:3px;min-width:0}
+.live-mothership-module strong{font-size:18px;font-weight:400}.live-mothership-module small{font-size:14px;color:#16dff5}
+.live-mothership .live-mothership-module>.legacy-circle{--circle-size:46px;width:46px;height:46px;min-width:46px;min-height:46px;flex:0 0 46px}
+.live-mothership-command{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 2px;text-align:left;color:#f5fbfc;background:transparent;border:0;border-bottom:1px solid #259ab366;font:inherit;cursor:pointer}
+.live-mothership-command .legacy-circle{--circle-size:42px;width:42px;height:42px;min-width:42px;min-height:42px;flex:0 0 42px}
+.live-mothership :is(.live-mothership-command,.live-mothership-module):hover:not(:disabled){background:#087ca426}
+.live-mothership button:focus-visible{outline:2px solid #ff9700;outline-offset:-2px}
+.live-mothership-command:disabled{opacity:.4;cursor:default}
+.live-mothership-control{display:block;width:46px;height:46px;object-fit:contain;flex:0 0 46px}
+.live-mothership-command .live-mothership-control{width:46px;height:46px;flex-basis:46px}
+.live-mothership-job{padding:8px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-bottom:1px solid #259ab366}
+.live-mothership-job>.live-mothership-command{width:auto;margin-left:auto}.live-mothership-job>span{color:#fff000}
+.live-mothership-job>button:not(.live-mothership-command){display:flex;align-items:center;gap:12px;margin-left:auto;background:none;border:0;color:#23fa3a;font:inherit;padding:8px}
+.live-mothership-harbor{display:flex;align-items:center;gap:16px;border-bottom:1px solid #259ab344}.live-mothership-harbor>span{flex:1}.live-mothership-harbor>.live-mothership-command{width:110px;border:0}
+.live-mothership-select{display:grid;gap:8px;color:#16dff5}.live-mothership-select select{background:#002536;color:#fff;border:1px solid #259ab3;padding:10px;font:inherit;max-width:100%;border-radius:0}
+.live-mothership-cost{display:contents}.live-mothership .live-operations-facts{font-size:16px}.live-mothership .live-operations-facts :is(dt,dd){padding:7px 0}
+.live-mothership meter{width:100%;accent-color:#ff9700}.live-mothership-hint{color:#b5cdd5;font-size:14px;line-height:1.6}
+.live-mothership>.original-operation-footer{flex-shrink:0;margin:0 18px;padding:10px 0;border-top:1px solid #259ab366}
+.live-mothership>.original-operation-footer button{font:400 18px/1.3 Arial,"Microsoft YaHei",sans-serif}
+.live-mothership>.original-operation-footer button img{width:56px;height:56px}
+@media(max-width:700px){
+.ui-redesign .legacy-panels--mothership{inset:5px}
+.live-mothership>.live-operations-body{padding:8px 12px}.live-mothership .live-mothership-overview{display:block}
+.live-mothership-overview-scene .live-mothership-hero{flex-direction:row;text-align:left;width:100%;box-sizing:border-box;padding:6px 0}
+.live-mothership-overview-scene .live-mothership-hull{width:36%;max-width:180px}.live-mothership-hero strong{font-size:20px}
+.live-mothership-status{width:100%;max-width:none;margin-top:4px;font-size:14px}
+.live-mothership-module{min-height:62px;gap:12px}.live-mothership-module strong{font-size:17px}
+.live-mothership>.original-operation-footer{margin:0 10px;padding:6px 0}.live-mothership>.original-operation-footer button{font-size:16px}.live-mothership>.original-operation-footer button img{width:48px;height:48px}
+}
+@media(max-height:600px) and (min-width:701px){.live-mothership .live-mothership-overview{align-items:start}.live-mothership-overview-scene .live-mothership-hull{width:190px}.live-mothership-module{min-height:54px}.live-mothership>.original-operation-footer button img{width:46px;height:46px}}

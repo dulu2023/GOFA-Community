@@ -1,0 +1,3 @@
+.original-battle-time{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;font:inherit;color:#ff9900;font-variant-numeric:tabular-nums}
+.original-battle-time__glyph{display:inline-block;width:1.2em;height:1.15em;flex:0 0 auto;background:currentColor;mask:url('/assets/preview-ui/carrier-controls/battle-clock.png') center/contain no-repeat;filter:drop-shadow(0 1px 1px #001721)}
+.legacy-fleet-list__destination .original-battle-time{font-size:inherit}

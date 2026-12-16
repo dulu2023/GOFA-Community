@@ -1,0 +1,1 @@
+ALTER TABLE "fleets" ADD CONSTRAINT "fleets_docked_harbor_check" CHECK (("fleets"."status" = 'docked') = ("fleets"."harbor_owner_id" is not null));

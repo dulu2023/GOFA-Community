@@ -13,7 +13,7 @@ import {
   type StaticSectorSnapshot,
   type StaticStarSystem,
   type SystemViewSnapshot
-} from "#contracts";
+} from "@gofa/contracts";
 import { sha256Hex, verifyContentHash, verifyStaticSectorIntegrity } from "./static-sector-integrity.js";
 
 const DATABASE_NAME = "gofa-static-sector";

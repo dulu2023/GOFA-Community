@@ -1,4 +1,4 @@
-import type { SystemPlanetIdentity, ViewerAffiliation } from "#contracts";
+import type { SystemPlanetIdentity, ViewerAffiliation } from "@gofa/contracts";
 import { AFFILIATION_LABELS } from "./affiliation-metadata.js";
 
 export type PlanetIdentityAffiliation = ViewerAffiliation | "unowned" | "unknown";

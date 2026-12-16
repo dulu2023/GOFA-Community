@@ -1,0 +1,5 @@
+ALTER TABLE "structure_jobs" DROP CONSTRAINT "structure_jobs_kind_check";--> statement-breakpoint
+ALTER TABLE "structure_jobs" DROP CONSTRAINT "structure_jobs_levels_check";--> statement-breakpoint
+ALTER TABLE "structure_jobs" ADD COLUMN "refund" jsonb DEFAULT '{"metal":0,"gas":0,"crystal":0}'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "structure_jobs" ADD CONSTRAINT "structure_jobs_kind_check" CHECK ("structure_jobs"."kind" in ('build', 'upgrade', 'remove'));--> statement-breakpoint
+ALTER TABLE "structure_jobs" ADD CONSTRAINT "structure_jobs_levels_check" CHECK ("structure_jobs"."old_level" >= 0 and (("structure_jobs"."kind" = 'remove' and "structure_jobs"."target_level" = 0) or ("structure_jobs"."kind" in ('build', 'upgrade') and "structure_jobs"."target_level" between 1 and 20)));

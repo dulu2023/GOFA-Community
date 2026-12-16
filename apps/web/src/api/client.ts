@@ -7,8 +7,8 @@ import {
   type Fleet,
   type FleetOrderRequest,
   type TravelPlan
-} from "#contracts";
-import type { CoordinatedAttack } from "#contracts";
+} from "@gofa/contracts";
+import type { CoordinatedAttack } from "@gofa/contracts";
 import { ServerClock } from "../state/server-clock.js";
 import { clearAuthoritativeReadCache } from "./private-read-cache.js";
 import { withAppBase } from "../base-path.js";
@@ -503,6 +503,9 @@ export class ApiClient {
             "x-gofa-blueprint-levels": "1",
             "x-gofa-production-event": "1",
             ...(method === "GET" && /^\/api\/planets\/[^/?]+\/base(?:\?|$)/.test(path) ? {"x-gofa-trade-rate": "2", "x-gofa-lab-slots": "1"} : {}),
+            ...(import.meta.env.MODE === "offline-desktop"
+              ? {}
+              : { "ngrok-skip-browser-warning": "1" }),
             ...options?.headers,
             ...(body === undefined ? {} : { "Content-Type": "application/json" })
           },

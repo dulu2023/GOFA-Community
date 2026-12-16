@@ -1,4 +1,4 @@
-import type { OwnFleetMovement, TravelLeg } from "#contracts";
+import type { OwnFleetMovement, TravelLeg } from "@gofa/contracts";
 
 export type MovementProjection = {
   activeLegIndex: number;

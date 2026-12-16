@@ -1,0 +1,52 @@
+.original-operation-backdrop{position:fixed;inset:0;z-index:160;display:grid;place-items:center;background:#00132ac7;padding:20px;font:400 20px/1.25 Arial,'Microsoft YaHei',sans-serif;color:#f2fafc}
+.original-group-picker,.original-task-confirm{width:min(680px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;min-height:0;border:1px solid #00ccea;border-radius:14px;background:radial-gradient(ellipse at 40% 0%,#12648a,#002839 70%);box-shadow:0 0 0 4px #062333,0 0 0 8px #7d949d;overflow:hidden}
+.original-group-options{border:0;padding:0 14px;margin:0;overflow:auto;scrollbar-color:#ff9200 #001926;scrollbar-width:thin;min-height:0;flex:1}
+.original-group-picker:has(.original-group-options){width:min(70vw,1000px);height:calc(100dvh - 40px)}
+.original-group-options-scroll{flex:1;min-height:0;overflow:auto;scrollbar-color:#ff9200 #001926;scrollbar-width:thin}
+.original-group-options-scroll>.original-group-options{overflow:visible;min-width:0}
+@media(max-width:600px){.original-group-picker:has(.original-group-options){width:100%;height:calc(100dvh - 26px)}}
+.original-group-options>legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.original-group-option{position:relative;display:flex;align-items:center;min-height:70px;border-bottom:1px solid #00b6d4;gap:20px}
+.original-group-option:before{content:'';position:absolute;left:80px;right:28%;height:21px;top:33px;background:repeating-linear-gradient(135deg,#64836370 0 16px,transparent 16px 23px);pointer-events:none}
+.original-group-option label{display:flex;align-items:center;gap:16px;min-width:0;flex:1;position:relative;cursor:pointer}
+.original-group-option input,.original-radio{appearance:none;flex:0 0 64px;width:64px;height:64px;margin:0;border:0;background:radial-gradient(circle,#fff 0 37%,#a6ebf1 39%,#091d29 42%,#58b9c9 45%,#284e61 51%,transparent 53%);border-radius:50%;box-shadow:inset 0 0 0 4px #68828d66}
+.original-group-option input:checked,.original-radio:checked{background:radial-gradient(circle,#073748 0 12%,#00e8ff 15%,#d5ffff 28%,#fff 36%,#00d8ed 40%,#08232d 45%,#72d3dd 48%,#284e61 52%,transparent 55%);filter:drop-shadow(0 0 6px #00d7ef)}
+.original-group-option input:focus-visible,.original-small-ring:focus-visible{outline:2px solid #ffb000;outline-offset:2px}
+.original-small-ring{position:relative;border:0;display:grid;place-items:center;flex:0 0 50px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#e7fdff 0 40%,#061d28 43%,#45bacc 48%,#173c50 53%,#66849480 57%,transparent 62%);color:#082029;cursor:pointer;margin-right:22%}
+.original-small-ring svg{width:21px;height:21px}
+.original-operation-footer{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:80px;padding:4px 12px;border-top:1px solid #00b9d2;background:#002334}
+.original-operation-footer button{display:flex;align-items:center;gap:12px;border:0;background:none;color:white;font:inherit;cursor:pointer;padding:0}
+.original-operation-footer button img{width:72px;height:72px;object-fit:contain}
+.original-operation-footer button:disabled{opacity:.4;cursor:default}
+.original-task-confirm{position:relative;width:min(820px,90vw);height:min(480px,78dvh);justify-content:space-between}
+.original-task-confirm>p{position:relative;z-index:1;margin:auto 6%;text-align:center;font:400 20px/1.45 Arial,'Microsoft YaHei',sans-serif}
+.original-task-confirm:before{content:'!';position:absolute;inset:20% 0 auto;margin:auto;width:260px;height:260px;border:10px dashed #52628977;border-radius:50%;color:#265f8588;text-align:center;font:700 260px/1 Arial}
+.original-task-confirm .original-operation-footer{border:0;background:none}
+.original-espionage .live-espionage-sources{border:0;padding:0;margin:0}
+.original-espionage .live-espionage-sources label,.live-fleet-group-editor .live-fleet-group-members label{position:relative;display:flex;align-items:center;gap:14px;min-height:82px;padding:7px 10px;border:0;border-bottom:1px solid #00bdd6;background:repeating-linear-gradient(135deg,#71954e40 0 15px,transparent 15px 22px) 80px 38px/60% 20px no-repeat;font:400 20px/1.25 Arial,'Microsoft YaHei',sans-serif}
+.original-espionage .live-espionage-sources input,.live-fleet-group-editor .live-fleet-group-members input{width:60px;height:60px;flex-basis:60px}
+.original-espionage .live-espionage-sources small,.live-fleet-group-editor .live-fleet-group-members small{display:block;color:#00d9ec;font-size:17px;margin-top:5px}
+.original-espionage .lb-quantity{display:flex;gap:8px;align-items:center;min-height:86px}
+.original-espionage .lb-number{width:75px;min-width:50px;background:transparent;border:0;color:white;text-align:center;font-size:20px}
+.original-group-hull{width:64px;height:64px;object-fit:contain}
+.original-group-name-field{padding:36px 24px 48px}.original-group-name-field label{display:flex;gap:20px;align-items:center;color:#00d8eb}.original-group-name-field input{flex:1;min-width:0;background:#001e2c;border:1px solid #00bcd7;border-radius:5px;color:white;font:inherit;padding:10px}
+.original-group-create{display:flex;align-items:center;gap:16px;border:0;background:none;color:white;font:inherit;padding:0;position:relative;cursor:pointer}
+.original-group-create .original-small-ring{margin:0;flex-basis:64px;width:64px;height:64px}
+.live-fleet-group-editor .live-fleet-group-members strong{font:inherit}
+.original-radio:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.original-espionage .live-espionage-sources label,.live-fleet-group-editor .live-fleet-group-members label{font-size:16px;gap:8px;padding-inline:0}.original-espionage .live-espionage-sources small,.live-fleet-group-editor .live-fleet-group-members small{font-size:14px}.original-group-hull{width:44px;height:44px}.original-espionage .live-espionage-sources input,.live-fleet-group-editor .live-fleet-group-members input{width:46px;height:46px;flex-basis:46px}}
+@media(max-width:600px){.original-operation-backdrop{padding:10px;font-size:16px}.original-group-picker{max-height:calc(100dvh - 26px)}.original-group-option{min-height:64px}.original-small-ring{margin-right:0}.original-group-option label{gap:8px}.original-operation-footer button img{width:56px;height:56px}.original-task-confirm>p{font-size:17px}}
+.ui-redesign .legacy-panels:has(>.original-task-panel),.ui-redesign .legacy-panels:has(>.live-dispatch-summary),.ui-redesign .legacy-panels:has(>.original-movement){border-color:#647e86;background:radial-gradient(ellipse 70% 38% at 50% 0,#126c98 0,transparent 100%),#002337}
+.ui-redesign :is(.original-task-panel,.live-dispatch-summary,.original-movement)>.legacy-panel-title{background:transparent;min-height:76px}
+.ui-redesign :is(.original-task-panel,.live-dispatch-summary,.original-movement)>.legacy-panel-title::before{opacity:1;mask-image:linear-gradient(90deg,#000,transparent);background:repeating-linear-gradient(-45deg,#159ac044 0 14px,transparent 14px 21px)}
+.ui-redesign :is(.original-task-panel,.live-dispatch-summary,.original-movement) .live-operations-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='138'%3E%3Cpath d='M58 69h10M63 64v10' stroke='%230887a166' stroke-width='1.5'/%3E%3C/svg%3E")}
+.ui-redesign .original-movement-route button{font:400 20px/1.25 Arial,'Microsoft YaHei',sans-serif}
+.ui-redesign .original-movement .original-movement-cargo-icon{color:white}
+.ui-redesign .original-movement h3{border-bottom:0}
+.ui-redesign .original-movement .original-operation-footer button,.ui-redesign .live-dispatch-summary__footer button{font:400 20px/1.25 Arial,'Microsoft YaHei',sans-serif}
+.ui-redesign .live-dispatch-summary__line{background-image:repeating-linear-gradient(135deg,#66814355 0 14px,transparent 14px 21px);mask-image:none}
+.ui-redesign .live-dispatch-summary__line>strong{font-weight:400}
+@media(max-width:700px) and (orientation:portrait){.ui-redesign .original-movement-route button,.ui-redesign .original-movement .original-operation-footer button,.ui-redesign .live-dispatch-summary__footer button{font-size:16px}}
+.ui-redesign .live-dispatch-summary :is(.original-movement-unit,.live-dispatch-summary__line){background-image:linear-gradient(90deg,transparent 42%,#002337 88%),repeating-linear-gradient(135deg,#72874355 0 14px,transparent 14px 21px);background-size:100% 20px;background-position:left center;background-repeat:no-repeat}
+.original-task-row-copy::before{mask-image:linear-gradient(90deg,#000 42%,transparent 100%)}
+.ui-redesign .live-dispatch-summary .original-movement-cargo-icon{color:white}

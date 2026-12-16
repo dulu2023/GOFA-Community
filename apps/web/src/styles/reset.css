@@ -1,0 +1,19 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--hud-text);
+}
+
+button,
+input {
+  color: inherit;
+}
+
+button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}

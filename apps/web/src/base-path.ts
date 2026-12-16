@@ -1,6 +1,5 @@
 /** The Vite base is the deployment prefix, including its trailing slash. */
-const environment = (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env;
-export const APP_BASE_PATH = normalizeBasePath(environment?.BASE_URL);
+export const APP_BASE_PATH = normalizeBasePath(import.meta.env?.BASE_URL);
 
 export function normalizeBasePath(value: string | undefined): string {
   if (!value || value === "/") return "/";

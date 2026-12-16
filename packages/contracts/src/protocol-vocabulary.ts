@@ -33,6 +33,8 @@ export const CONTRACT_MAX_STRUCTURE_LEVEL = 20;
 export const CONTRACT_MAX_MOTHERSHIP_LEVEL = 20;
 export const CONTRACT_MAX_CARRIER_LEVEL = 20;
 export const CONTRACT_MAX_COMMANDER_LEVEL = 10000;
+// Cumulative XP for level 10000: original linear costs, then an exponential
+// multiplier of (1001 / 1000)^(level - 5000) on each post-5000 level cost.
 export const CONTRACT_MAX_COMMANDER_XP = 179_932_299_449;
 export const CONTRACT_MAX_COMMANDER_SKILL_LEVEL = 10;
 export const CONTRACT_MAX_FUNCTION_QUANTITY = 2_147_483_647;

@@ -1,0 +1,27 @@
+/* Original: user c9397d2f, 1136 x 640. Detached information modal. */
+.original-carrier-info-backdrop:has(>.original-building-info){background:#002337ad}
+.original-building-info{width:86vw;height:75dvh;padding:1vh .6vw;background:radial-gradient(ellipse 80% 40% at 48% 0,#146e99,transparent 100%),#002337}
+.original-building-info header{min-height:58px;background:none;padding:0 10px;isolation:isolate}
+.original-building-info header::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:0;right:11%;top:52%;height:35%;background:repeating-linear-gradient(135deg,#17b8e322 0 12px,transparent 12px 24px);mask-image:linear-gradient(90deg,#000,transparent)}
+.original-building-info header::after{content:'';position:absolute;pointer-events:none;left:11%;right:9%;bottom:1.3vh;height:48%;border-bottom:1px solid #00bad9;border-right:1px solid #00bad9;transform:skewX(-42deg);z-index:-1}
+.original-building-info h2{font-size:clamp(22px,2.7vw,56px)}
+.original-building-info .original-carrier-info-columns{flex:1;grid-template-columns:1fr 1fr;gap:3.8vw;padding:2.4vh .4vw 1vh;font-size:clamp(16px,2vw,41px);line-height:1.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='173'%3E%3Cpath d='M72 86h12M78 80v12' stroke='%2300758b' stroke-width='2'/%3E%3C/svg%3E")}
+.original-building-info .original-carrier-info-columns>section:first-child{padding-right:24px}
+.original-building-info h3{color:#00d9f4;font-size:inherit;margin:0 0 18px}
+.original-building-info dl{gap:1.6vh;margin:0 .65vw 4.3vh}
+.original-building-info dd{color:#00d9ff;justify-content:flex-end}
+.original-building-info-upgrade{padding:.6vh .65vw 2.2vh;border-bottom:1px solid #00bad9}
+.original-building-info .original-building-info-effects{margin:0 8px 24px;gap:8px;font-size:inherit}
+.original-building-info-effects>div{display:contents}
+.original-excavation>p{margin:16px 8px 12px}.original-excavation dl{display:block;margin:0 8px 20px}.original-excavation dl>div{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:12px}.original-excavation dt{display:flex;align-items:center;gap:10px;color:#00d9f4}.original-excavation dt svg{color:white}.original-excavation dd{margin:0}.original-excavation-clock{display:block;width:24px;height:24px;border:2px solid white;border-radius:50%;position:relative}.original-excavation-clock:after{content:'';position:absolute;left:9px;top:3px;width:6px;height:9px;border-left:2px solid white;border-bottom:2px solid white}
+@media(min-width:701px){
+ .original-building-info header{min-height:8.6vh;padding:0 1.7vw 0 1.4vw}
+ .original-building-info header button{width:5.7vw;height:5.7vw}
+ .original-building-info .original-carrier-info-icon{width:3.4vw;height:3.4vw;font-size:2.8vw;line-height:3.2vw;flex-shrink:0;margin-right:3.5vw}
+ .original-building-info h3{margin-bottom:2.9vh}
+ .original-building-info .original-carrier-info-columns::before{left:35%;top:25%;width:25vw;height:25vw;font-size:25vw;border:10px double #08799a33;color:#08799a33}
+ .original-excavation>p{margin:2.9vh .65vw 1.1vh}
+ .original-excavation dl>div{min-height:4.6vh}
+ .original-excavation dt svg{width:3.5vw;height:3vw}
+}
+@media(max-width:700px) and (orientation:portrait){.original-building-info{width:92vw;height:84dvh}.original-building-info .original-carrier-info-columns{grid-template-columns:1fr;font-size:16px;gap:16px}.original-building-info .original-carrier-info-columns>section:first-child{border:0;padding:0}.original-building-info header{padding:0;gap:8px}.original-building-info h2{font-size:20px}}

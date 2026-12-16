@@ -1,0 +1,1 @@
+ALTER TABLE "fleets" ADD COLUMN "avoid_combat" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE "fleet_orders" ALTER COLUMN "origin_planet_id" DROP NOT NULL;

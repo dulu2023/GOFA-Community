@@ -1,0 +1,76 @@
+/* Public player profile: original liucun 0037, not the own-commander tabs. */
+.ui-redesign--modal .legacy-panels--player {position:fixed;inset:10px 14px;width:auto;height:auto;transform:none;z-index:25}
+.alliance-original.alliance-player {font-size:clamp(16px,1.95vw,32px);--alliance-button:clamp(54px,7.8vw,108px);--alliance-small:clamp(44px,5.8vw,72px)}
+.alliance-player .player-header {flex-shrink:0;min-height:clamp(62px,7.1vw,94px);gap:12px}
+.alliance-player .player-header::after {right:160px}
+.alliance-player .player-header h2 {font-size:clamp(24px,2.46vw,34px)}
+.alliance-player .player-header>.legacy-circle {--circle-size:clamp(50px,6vw,72px)}
+.alliance-player>.alliance-scroll {display:flex;flex-direction:column;padding:0 6px}
+.alliance-player .alliance-band {color:var(--legacy-text);font-size:clamp(18px,1.95vw,32px);min-height:clamp(40px,4.5vw,60px);margin:10px 0 16px;padding:8px 12px}
+.alliance-player .alliance-player-basic {position:relative;flex:0 0 45%;min-height:258px;grid-template-columns:46% minmax(0,1fr);gap:3%;padding-bottom:22px;border:0}
+.alliance-player-basic::after {content:'';position:absolute;inset:auto 0 0;height:14px;background:var(--legacy-cyan);clip-path:polygon(0 0,14px calc(100% - 1px),100% calc(100% - 1px),100% 100%,13px 100%,0 1px)}
+.alliance-player .alliance-player-basic dl {grid-template-columns:30% minmax(0,1fr);grid-auto-rows:minmax(40px,5vh);padding:0 12% 0 16px;margin:18px 0 0}
+.alliance-player-basic dd {position:relative}
+.alliance-player-basic dd>.alliance-round {position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);--circle-size:clamp(38px,5.6vw,70px)}
+.player-portrait-frame {position:absolute;top:16px;right:16px;bottom:24px;isolation:isolate;width:min(31vw,380px);display:flex;align-items:center;justify-content:center;min-height:0}
+.player-portrait-frame::before {content:'';position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:5px dashed #78bddc18;box-shadow:0 0 0 8px #52c7e407;background:radial-gradient(circle,#0b7fae30,transparent 68%);z-index:-1}
+.alliance-player .alliance-player-portrait {width:100%;height:100%;min-height:0;margin:0;object-fit:contain}
+.player-portrait-frame--void::before {display:none}
+.alliance-player .alliance-player-portrait--void {width:100%;height:100%;}
+.alliance-player .alliance-player-membership {flex:0 0 26%;min-height:min-content;padding-bottom:18px}
+.alliance-player--same .alliance-player-membership {flex-basis:38%;min-height:230px}
+.alliance-player .alliance-player-membership>div {gap:16px;padding:0 16px}
+.alliance-player-membership>div>span:last-child {display:flex;align-items:center;white-space:nowrap;gap:8px}
+.alliance-player .alliance-player-membership dl {grid-auto-rows:minmax(40px,5vh);padding-left:16px}
+.alliance-player .alliance-player-planets {flex:1;min-height:130px;padding-bottom:20px}
+.alliance-player .alliance-player-planets>p {margin:12px 0;padding:0 16px;line-height:1.5}
+.alliance-original.alliance-player .player-footer {display:grid;grid-template-columns:1fr 1fr 1fr;min-height:clamp(80px,11vw,132px);font-size:inherit;gap:16px;padding:4px 6px}
+.player-footer>button {white-space:nowrap;gap:8px}
+.player-footer>button:nth-child(2) {justify-self:center}
+.player-footer>button:last-child {justify-self:end}
+.player-footer .player-action-art {width:var(--alliance-button);height:var(--alliance-button);flex-shrink:0}
+.alliance-player .player-membership-details {display:flex;align-items:center;gap:24px;padding:0}
+.alliance-player .player-membership-details dl {flex:0 0 50%;margin:0;grid-template-columns:28% minmax(0,1fr);padding-right:5%;width:auto}
+.player-membership-details dd {color:var(--legacy-text)}
+.alliance-player .player-membership-details {min-height:clamp(76px,8vw,130px)}
+.alliance-player .player-membership-details dd>.alliance-round {--circle-size:var(--alliance-button)}
+.player-membership-details dd:first-of-type {position:relative}
+.player-membership-details dd:first-of-type>.alliance-round {position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+.player-member-controls {margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--legacy-text)}
+.player-member-controls .alliance-round {--circle-size:var(--alliance-button)}
+.alliance-player .player-relation-note {padding:0 16px;margin:12px 0;color:var(--legacy-muted);display:flex;align-items:center;gap:10px}
+.player-relation-note img {width:38px;height:38px}
+.player-planets-list {padding:0 12px}
+.player-planet-row {display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:12px;align-items:center;min-height:80px;border-bottom:1px solid #25809b55}
+.player-planet-row strong {font-weight:400;color:var(--legacy-text)}
+.player-planet-row>.alliance-round {--circle-size:58px}
+.alliance-player .player-planet-row>.alliance-round {border:0;padding:0;margin:0;background:none}
+.player-planet-art {display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px dashed #7396a477}
+.player-planet-art img {width:48px;height:48px;object-fit:contain}
+.player-planet-art img.planet-thumbnail--citadel {transform:scale(1.32);border-radius:0}
+@media(max-width:700px){
+ .ui-redesign--modal .legacy-panels--player {inset:5px}
+ .alliance-original.alliance-player {font-size:14px;--alliance-button:48px}
+ .alliance-player .player-header {gap:4px;min-height:60px}
+ .alliance-player .player-header h2 {font-size:21px}
+ .alliance-player .player-header::after {right:100px}
+ .alliance-player .player-header>.legacy-circle {--circle-size:44px}
+ .alliance-player .alliance-player-basic {grid-template-columns:64% minmax(0,1fr);gap:3px;min-height:250px;flex-basis:40%}
+ .alliance-player .alliance-player-basic dl {padding-left:6px;padding-right:38px;grid-template-columns:28% minmax(0,1fr);grid-auto-rows:minmax(36px,auto);gap:8px 2px}
+ .alliance-player .alliance-band {font-size:18px;min-height:38px;padding-left:6px}
+ .player-portrait-frame {top:46px;right:0;bottom:auto;width:33%;height:150px;margin:0}
+ .alliance-player .alliance-player-membership {flex-basis:26%;min-height:155px}
+ .alliance-player--same .alliance-player-membership {flex-basis:auto;min-height:215px;padding-bottom:14px}
+ .alliance-player .alliance-player-membership .alliance-band,.alliance-player .alliance-player-planets .alliance-band {width:75%}
+ .alliance-player .alliance-player-membership>div {align-items:flex-start;flex-wrap:wrap;padding:0 6px;gap:6px}
+ .alliance-player-membership>div>span:last-child {margin-left:auto}
+ .alliance-player .alliance-player-membership dl {width:100%;padding:0 6px}
+ .alliance-player .player-membership-details {display:block}
+ .alliance-player .player-membership-details dl {width:85%;padding:0 12px 0 6px}
+ .player-member-controls {justify-content:flex-end;gap:2px;margin-top:10px}
+ .player-member-controls .alliance-round {--circle-size:38px}
+ .alliance-player .player-relation-note {padding:0 6px}
+ .alliance-original.alliance-player .player-footer {gap:4px;font-size:12px;min-height:90px}
+ .player-footer>button,.player-footer>button:nth-child(2),.player-footer>button:last-child {flex-direction:column;gap:2px;justify-self:center}
+ .player-footer>button img {order:-1}
+}

@@ -1,4 +1,4 @@
-import type { TravelLeg } from "#contracts";
+import type { TravelLeg } from "@gofa/contracts";
 
 export type RoutePoint = { x: number; y: number };
 export type RouteBounds = { width: number; height: number };

@@ -1,0 +1,174 @@
+/* 060.shipmanagement.bmp is the authority; no selectors affect other lists. */
+.legacy-panels.legacy-panels--fleet:has(> .carrier-reference) {
+  position: absolute;
+  z-index: 8;
+  inset: -74px 0 auto;
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.legacy-panels:has(> .carrier-reference)::before { display: none; }
+.carrier-reference {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #f9ffff;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(ellipse at 77% 26%, #75258095, transparent 62%),
+    radial-gradient(ellipse at 48% 86%, #491869aa, transparent 46%),
+    linear-gradient(115deg, #000009d0, #280735a0),
+    url('/assets/space/starfield.webp') center / cover;
+}
+.carrier-reference-stage {
+  position: absolute;
+  width: 960px;
+  height: 640px;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  transform: scale(var(--carrier-scale, 1));
+  overflow: hidden;
+}
+.carrier-reference-stage * { box-sizing: border-box; }
+.carrier-reference-title { position: absolute; inset: 0 0 auto; height: 68px; }
+.carrier-reference-title::before,
+.carrier-reference-summary::before,
+.carrier-reference-upgrades h3::before {
+  content: "";
+  position: absolute;
+  height: 22px;
+  background: repeating-linear-gradient(135deg, #34507565 0 14px, transparent 15px 20px);
+  mask-image: linear-gradient(90deg, #000 0 62%, transparent);
+  pointer-events: none;
+}
+.carrier-reference-title::before { left: 18px; top: 36px; width: 430px; }
+.carrier-reference-title-lines { position: absolute; inset: 0; width: 100%; height: 68px; }
+.carrier-reference-title > .legacy-glyph { position: absolute; left: 34px; top: 17px; filter: drop-shadow(0 0 5px #37dced); }
+.carrier-reference-title h2 { position: absolute; left: 130px; top: 26px; margin: 0; font-size: 27px; line-height: 32px; font-weight: 400; }
+.carrier-reference-control { position: absolute; z-index: 4; display: grid; place-items: center; width: 80px; height: 80px; min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; border-radius: 50%; cursor: pointer; }
+.carrier-reference-control img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.carrier-reference-control:hover, .carrier-reference-group:hover > img { filter: brightness(1.2); }
+.carrier-reference-control:active, .carrier-reference-group:active > img { filter: brightness(1.35); }
+.carrier-reference-control:focus-visible, .carrier-reference-group:focus-visible, .carrier-reference-checkbox:has(input:focus-visible) { outline: 2px solid #00d9ef; outline-offset: 2px; }
+.carrier-reference-control:disabled { opacity: .4; cursor: default; }
+.carrier-reference-close { right: 18px; top: 17px; width: 60px; height: 60px; }
+.carrier-reference-summary { position: absolute; left: 0; top: 68px; right: 0; height: 78px; }
+.carrier-reference-summary::before { left: 18px; top: 42px; width: 411px; background: repeating-linear-gradient(135deg, #90711d55 0 14px, transparent 15px 20px); }
+.carrier-reference-badge { position: absolute; left: 34px; top: 25px; width: 41px; height: 42px; }
+.carrier-reference-badge > svg { width: 100%; height: 100%; }
+.carrier-reference-name, .carrier-reference-target { position: absolute; top: 19px; display: flex; flex-direction: column; gap: 4px; }
+.carrier-reference-name { left: 88px; width: 162px; }
+.carrier-reference-target { left: 254px; width: 213px; height: 42px; border-left: 1px solid #c3b7ce6b; padding-left: 14px; }
+.carrier-reference-name strong, .carrier-reference-target strong { font-size: 20px; line-height: 24px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carrier-reference-name small, .carrier-reference-target small { color: #00dcef; font-size: 19px; line-height: 20px; }
+.carrier-reference-target small { color: #f2dc16; font-size: 16px; }
+.carrier-reference-planet { position: absolute; left: 475px; top: 1px; width: 80px; height: 80px; border-radius: 50%; }
+.carrier-reference-planet::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #b0a0b15a 0 75deg, transparent 75deg 87deg, #b0a0b15a 87deg 189deg, transparent 189deg 204deg, #b0a0b15a 204deg 329deg, transparent 329deg); mask: radial-gradient(circle, transparent 60%, #000 61% 71%, transparent 72%); }
+.carrier-reference-planet img { position: absolute; left: 12px; top: 12px; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 0 0 2px #a99a83, 0 0 0 4px #6a5b6990; }
+.carrier-reference-metrics { position: absolute; left: 576px; right: 17%; top: 17px; display: grid; gap: 4px; }
+.carrier-reference-metrics > div { display: flex; gap: 4px; height: 24px; align-items: flex-start; }
+.carrier-reference-metrics svg { width: 28px; height: 28px; fill: #fff; }
+.carrier-reference-metrics span { position: relative; min-width: 100px; flex: 1; font-size: 14px; line-height: 18px; }
+.carrier-reference-metrics i { display: block; height: 5px; background: #00e1f5; box-shadow: 0 0 3px #00dff0; }
+.carrier-reference-hull { position: absolute; left: 50%; top: 50%; width: min(100%, 1350px); height: calc(100% - 12px); object-fit: contain; transform: translate(-50%, -50%); pointer-events: none; }
+.carrier-reference-hull.carrier-reference-hull--mk3 { left: 50%; top: 53%; width: 82%; height: 38%; }
+.carrier-reference-avoid { position: absolute; left: 18px; top: 148px; height: 60px; display: flex; align-items: center; gap: 5px; font-size: 20px; cursor: pointer; }
+.carrier-reference-checkbox { position: relative; display: block; width: 60px; height: 60px; border-radius: 50%; }
+.carrier-reference-checkbox > img { width: 100%; height: 100%; pointer-events: none; }
+.carrier-reference-checkbox input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.carrier-reference-checkbox.is-checked > img { filter: drop-shadow(0 0 5px #00dff1a0); }
+.carrier-reference-avoid > svg { width: 30px; height: 22px; fill: currentColor; }
+.carrier-reference-previous { left: 14px; top: calc(50% - 40px); }
+.carrier-reference-next { right: 15px; top: calc(50% - 40px); }
+.carrier-reference-info { right: 21.25%; top: 26.25%; width: 60px; height: 60px; }
+.carrier-reference-delete { right: 15px; bottom: 122px; }
+.carrier-reference-group { position: absolute; left: 14px; bottom: 122px; z-index: 4; height: 80px; padding: 0; display: flex; align-items: center; gap: 10px; color: #fff; background: transparent; border: 0; text-align: left; cursor: pointer; }
+.carrier-reference-group > img { width: 80px; height: 80px; }
+.carrier-reference-group > span { display: flex; flex-direction: column; gap: 5px; }
+.carrier-reference-group small { color: #00ddec; font-size: 20px; line-height: 22px; }
+.carrier-reference-group strong { font-size: 20px; line-height: 25px; font-weight: 400; }
+.carrier-reference-upgrades { position: absolute; left: 18px; bottom: 0; right: 18px; height: 112px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; padding-bottom: 8px; }
+.carrier-reference-upgrades h3 { position: absolute; left: 16px; top: 4px; margin: 0; font-size: 20px; line-height: 29px; font-weight: 400; }
+.carrier-reference-upgrades h3::before { top: 3px; left: -16px; width: 411px; z-index: -1; }
+.carrier-reference-upgrade-line { position: absolute; top: 0; left: 0; width: 444px; height: 34px; }
+.carrier-reference-stat { position: relative; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 34px 0 16px; }
+.carrier-reference-stat:not(.carrier-reference-stat--0)::before { content: ""; position: absolute; left: 0; top: 6px; width: 1px; height: 45px; background: linear-gradient(transparent, #c4adc1a0 30% 65%, transparent); }
+.carrier-reference-stat > span { display: flex; align-items: center; gap: 4px; color: #00daed; font-size: 18px; }
+.carrier-reference-crystals { width: 28px; height: 32px; }
+.carrier-reference-stat > b { margin-left: auto; font-size: 18px; font-weight: 400; }
+.carrier-reference-upgrade-button { position: relative; flex-shrink: 0; width: 60px; height: 60px; }
+.carrier-reference-upgraded { position: absolute; right: 15px; bottom: 10px; left: 18px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.carrier-reference-upgraded-copy { min-width: 0; text-align: right; font-size: 20px; }
+.carrier-reference-upgraded-copy > div { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+.carrier-reference-upgraded-copy em { font-style: normal; color: #00dcef; }
+.carrier-reference-upgraded-copy p { margin: 6px 0 0; color: #00dcef; font-size: 19px; }
+.carrier-reference-max { color: #00dcef; }
+.carrier-reference-upgraded-button { position: relative; flex-shrink: 0; }
+.carrier-reference[data-portrait="true"] .carrier-reference-title h2 { left: 76px; font-size: 22px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-title > .legacy-glyph { left: 20px; width: 36px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-title::before { width: calc(100% - 84px); }
+.carrier-reference[data-portrait="true"] .carrier-reference-close { right: 10px; width: 48px; height: 48px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-summary { height: 136px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-summary::before { width: 90%; }
+.carrier-reference[data-portrait="true"] .carrier-reference-badge { left: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-name { left: 68px; width: 145px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-name strong { font-size: 18px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-name small { font-size: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-target { top: 78px; left: 68px; width: 132px; padding: 0; border: 0; }
+.carrier-reference[data-portrait="true"] .carrier-reference-target strong { font-size: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-planet { left: auto; right: 20px; top: 0; width: 70px; height: 70px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-planet img { width: 50px; height: 50px; left: 10px; top: 10px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-metrics { left: 205px; right: 15px; top: 78px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-metrics > div { gap: 2px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-metrics svg { width: 20px; height: 20px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-metrics span { font-size: 12px; min-width: 0; }
+.carrier-reference[data-portrait="true"] .carrier-reference-avoid { left: 12px; top: 209px; font-size: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-checkbox { width: 48px; height: 48px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-info { right: 20px; top: 214px; width: 48px; height: 48px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-hull { top: 47%; width: 140%; max-width: none; height: 360px; left: 38%; }
+.carrier-reference[data-portrait="true"] .carrier-reference-hull--mk3 { left: 50%; top: 45%; width: 88%; height: 160px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-previous,
+.carrier-reference[data-portrait="true"] .carrier-reference-next { width: 52px; height: 52px; top: 44%; }
+.carrier-reference[data-portrait="true"] .carrier-reference-group { bottom: 205px; left: 10px; height: 58px; gap: 4px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-group > img { width: 52px; height: 52px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-group small { font-size: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-group strong { font-size: 15px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-delete { right: 15px; bottom: 205px; width: 52px; height: 52px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgrades { height: 202px; grid-template-columns: 1fr; padding-top: 37px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgrades h3 { font-size: 17px; left: 8px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgrades h3::before { width: 290px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgrade-line { width: min(100%, 320px); }
+.carrier-reference[data-portrait="true"] .carrier-reference-stat { height: 52px; padding: 0 8px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-stat::before { display: none; }
+.carrier-reference[data-portrait="true"] .carrier-reference-stat > span,
+.carrier-reference[data-portrait="true"] .carrier-reference-stat > b { font-size: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgrade-button { width: 48px; height: 48px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgraded { bottom: 25px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgraded-copy { font-size: 16px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgraded-copy p { font-size: 15px; line-height: 1.5; }
+.carrier-reference[data-portrait="true"] .carrier-reference-upgraded-button { width: 56px; height: 56px; }
+@media (max-width: 760px) {
+  .legacy-panels.legacy-panels--fleet:has(> .carrier-reference) { top: -63px; }
+}
+
+.carrier-reference-3d { position:absolute; z-index:4; left:50%; top:64%; transform:translateX(-50%); min-height:44px; }
+.carrier-reference[data-portrait="true"] .carrier-reference-3d { top:55%; }
+.void-carrier-preview {
+  width:min(720px, calc(100vw - 24px)); max-height:calc(100dvh - 24px);
+  color:#ecfbff; background:#061824; border:1px solid #46b6d0; border-radius:8px;
+  padding:16px;
+}
+.void-carrier-preview::backdrop { background:#020710bf; }
+.void-carrier-preview header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.void-carrier-preview h2 { font-size:18px; margin:0; }
+.void-carrier-preview button { min-height:44px; }
+.void-carrier-preview p { margin:8px 0 0; }
+.void-carrier-preview__model model-viewer { display:block; width:100%; height:min(55dvh,420px); }

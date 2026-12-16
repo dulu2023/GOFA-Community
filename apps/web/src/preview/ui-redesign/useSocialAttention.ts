@@ -1,0 +1,4 @@
+import {useCallback,useEffect,useState} from 'react';
+import {SocialAttentionSchema} from '@gofa/contracts';
+import type {ApiClient} from '../../api/client.js';
+export function useSocialAttention(client:ApiClient){const [value,setValue]=useState({mailUnread:0,chatUnread:0,allianceChatUnread:0});const refresh=useCallback(async()=>{try{setValue(SocialAttentionSchema.parse(await client.query('/api/social-attention',{cache:'no-store'})));}catch{/* Keep the last confirmed unread state while offline. */}},[client]);useEffect(()=>{const wake=()=>{if(!document.hidden)void refresh();};wake();const timer=setInterval(wake,30000);window.addEventListener('focus',wake);return()=>{clearInterval(timer);window.removeEventListener('focus',wake);};},[refresh]);return {...value,chatUnread:value.chatUnread+value.allianceChatUnread,refresh};}

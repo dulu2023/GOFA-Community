@@ -1,0 +1,2 @@
+ALTER TABLE "players" ADD CONSTRAINT "players_credits_check" CHECK ("players"."credits" >= 0);--> statement-breakpoint
+ALTER TABLE "players" ADD CONSTRAINT "players_experience_progress_check" CHECK ("players"."experience_progress_ppm" between 0 and 1000000);

@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "structure_function_jobs_active_technology_idx" ON "structure_function_jobs" USING btree ("planet_id","item_key","target_level") WHERE "structure_function_jobs"."kind" = 'researchTechnology' and "structure_function_jobs"."status" in ('scheduled', 'resolving');--> statement-breakpoint
+CREATE UNIQUE INDEX "structure_function_jobs_active_blueprint_idx" ON "structure_function_jobs" USING btree ("actor_id","item_key") WHERE "structure_function_jobs"."kind" = 'researchBlueprint' and "structure_function_jobs"."status" in ('scheduled', 'resolving');

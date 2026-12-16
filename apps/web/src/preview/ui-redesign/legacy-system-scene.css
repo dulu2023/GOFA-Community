@@ -1,0 +1,122 @@
+/* Focused orbital buttons must not scroll the entire scene and its side panel. */
+.legacy-system-scene { position: absolute; inset: 0; overflow: clip; }
+.legacy-system-scene { touch-action: none; user-select: none; cursor: grab; }
+.legacy-system-scene[data-dragging="true"] { cursor: grabbing; }
+.legacy-system-bodies { position:absolute; inset:0; z-index:0; touch-action:none; }
+.legacy-system-orbit-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.legacy-system-orbit-lines path { fill:none; stroke:#489ea31a; stroke-width:.65; vector-effect:non-scaling-stroke; }
+.legacy-system-planet[hidden] { display:none; }
+.legacy-system-sun { position: absolute; z-index:20; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, #fffde6 5%, #ffd38d 19%, #e9a66460 47%, transparent 70%); pointer-events:none; }
+.legacy-system-sun::after { content: ''; position: absolute; top: 50%; left: 50%; width: 330px; height: 2px; transform: translate(-50%, -50%); background: linear-gradient(90deg, transparent, #53b5d370, #ffffd9, #53b5d370, transparent); box-shadow: 0 0 15px #87bdf46b; }
+.legacy-system-planet { position: absolute; aspect-ratio: 1; min-width: 0; min-height: 0; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: #061319; color: #fff; touch-action:none; }
+/* Smaller low-slot artwork must not shrink the pointer/touch target with it. */
+.legacy-system-planet::before { content:""; position:absolute; left:50%; top:50%; width:max(100%,32px); height:max(100%,32px); transform:translate(-50%,-50%); border-radius:50%; }
+@media (pointer:coarse) { .legacy-system-planet::before { width:max(100%,44px); height:max(100%,44px); } }
+.legacy-system-scene[data-dragging="true"] .legacy-system-planet { transition: none; }
+.legacy-system-planet::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 12px 4px 24px #0008, inset -1px 0 3px #c4e9ffbb, 0 0 5px #b7e9ff75; pointer-events: none; }
+.legacy-system-planet img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 50%; }
+.legacy-system-planet-label { position: absolute; top: 2px; left: calc(100% + 6px); display: grid; min-width: max-content; gap: 2px; text-align: left; text-shadow: 0 1px 3px #000; transition: opacity 160ms ease; }
+.legacy-system-planet-label strong, .legacy-system-planet-label small { font-size: 13px; line-height: 16px; font-weight: 400; }
+.legacy-system-planet-label small { color: #a8a08b; }
+.legacy-system-planet-label small.is-own { color: #94de80; }
+.legacy-system-scene.is-focused .legacy-system-planet:not(.is-selected) .legacy-system-planet-label { opacity:.6; }
+.legacy-system-planet.is-selected::after { box-shadow: inset 25px 5px 40px #0008, inset -2px 0 7px #badeffb0, 0 0 9px #a6dafa90; }
+/* These original captures already contain sphere lighting and a thin atmosphere.
+   Do not recreate the removed screenshot halo or clip citadel crystal tips. */
+.legacy-system-planet[data-planet-art="ocean"],
+.legacy-system-planet[data-planet-art^="citadel-"] { background:transparent; }
+.legacy-system-planet[data-planet-art="ocean"]::after,
+.legacy-system-planet[data-planet-art^="citadel-"]::after { box-shadow:none; }
+.legacy-system-planet[data-planet-art^="citadel-"] img { border-radius:0; transform:scale(1.32); }
+.ui-redesign .original-planet-body { background:none; box-shadow:none; border-radius:0; }
+.original-planet-body > img { width:100%; height:100%; object-fit:contain; }
+.original-planet-body[data-planet-art^="citadel-"] > img { transform:scale(1.32); }
+.ui-redesign img[src*="planet-focus-citadel-"] { border-radius:0; box-shadow:none; }
+.legacy-system-planet.is-selected .legacy-system-planet-label { opacity: 0; pointer-events: none; }
+.galaxy-planet-focus { display: none; }
+.legacy-focused-identity { position: absolute; z-index: 3; left: 14px; top: 9px; max-width: 45%; display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 6px 10px; text-shadow: 0 1px 3px #000; }
+.legacy-focused-identity > .legacy-circle { width: 44px; height: 44px; min-height: 44px; }
+.legacy-focused-identity > div { min-width: 0; }
+.legacy-focused-identity strong, .legacy-focused-identity small { display: block; font-size: 18px; line-height: 24px; font-weight: 400; overflow-wrap: anywhere; }
+.legacy-focused-identity .is-own { color: #a9ecf4; }
+.legacy-focused-identity .is-foreign { color: #dda2c0; }
+.legacy-focused-fleets { grid-column: 1 / -1; display: grid; gap: 4px; padding-left: 10px; margin-top: 12px; }
+.legacy-focused-fleets > span { display: flex; align-items: center; gap: 9px; color: #0fcee9; font-size: 16px; }
+.legacy-focused-fleets b { color: #fff; font-weight: 400; }
+.legacy-focused-fleets > span:nth-child(2) svg { color: #c668fa; }
+.ui-redesign .legacy-planet-actions { right: 1.2%; left: auto; top: 50%; bottom: auto; width: 49%; height: min(598px, calc(100% - 48px)); z-index: 4; animation: legacy-planet-panel-in 260ms ease both; }
+.ui-redesign .legacy-planet-actions, .ui-redesign .legacy-planet-actions::before { border-radius: 14px; }
+.ui-redesign .legacy-planet-actions { border-color: #687b84; background: radial-gradient(ellipse at 45% 0, #126b89 0, #06435c 35%, #002536 78%); box-shadow: inset 0 0 0 2px #071b26, inset 0 0 0 3px #26a0bb, 0 0 0 2px #9aa7a8aa, 0 0 18px #7cc4d34d; }
+.ui-redesign .legacy-planet-actions::before { border-color: #a9b9b9cc; }
+.legacy-edge-tab { position: absolute; z-index: 4; top: 46%; width: 58px; height: 94px; border: 4px solid #6d7772; background: linear-gradient(90deg, #eef9f5 0 12%, #3c4040 13% 19%, #fff 20% 84%, #152329 85%); clip-path: polygon(0 0, 18% 9%, 0 18%, 0 82%, 18% 91%, 0 100%); box-shadow: 0 0 0 2px #1e2425, 0 0 16px rgba(142,239,235,.25); display: grid; place-items: center; color: #02090b; }
+.legacy-building-tab { right: -17px; width: 72px; border-left: 4px solid #6d7772; border-right: 0; border-radius: 13px 0 0 13px; clip-path: polygon(100% 0, 20% 9%, 0 18%, 0 82%, 20% 91%, 100% 100%); background: linear-gradient(90deg, #152329 0 15%, #fff 16% 82%, #eef9f5 83%); }
+.legacy-building-tab svg { filter: drop-shadow(0 1px 1px #fff); }
+.ui-redesign--panel-open .legacy-building-tab { visibility: hidden; }
+.legacy-planet-actions > .legacy-panel-content { display: flex; flex-direction: column; overflow: hidden; padding: 5px 10px 12px; }
+.legacy-planet-actions .legacy-panel-title { position: relative; top: 0; flex: 0 0 82px; background: linear-gradient(90deg, #043446 0%, #0a6d8e 42%, #073c50 100%); }
+.legacy-planet-actions .legacy-panel-title h2 { font-size: 28px; font-weight: 400; }
+.legacy-planet-actions .legacy-panel-title > .legacy-circle { margin-right: 9px; }
+.legacy-planet-actions .legacy-title-icon { flex-basis: 92px; width: 92px; }
+.legacy-planet-actions .legacy-title-icon > svg { width: 48px; height: 48px; }
+.legacy-planet-action-list { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); overflow: hidden; }
+.ui-redesign .legacy-planet-actions .legacy-planet-action, .ui-redesign .legacy-planet-actions .legacy-planet-stat-row { position: relative; isolation: isolate; border: 0; border-bottom: 1px solid #1aa2bd; background: transparent; display: grid; grid-template-columns: 48px minmax(0, 1fr) 64px; align-items: center; gap: 9px; text-align: left; color: #f1f7f9; padding: 7px 5px 7px 10px; font-size: 20px; }
+.legacy-planet-action::before, .legacy-planet-stat-row::before { content: ''; position: absolute; z-index: -1; left: 4px; right: 48px; top: calc(50% - 14px); height: 28px; background: repeating-linear-gradient(130deg, #8d914533 0 13px, transparent 13px 19px); mask-image: linear-gradient(90deg, #000 0 86%, transparent); }
+.legacy-planet-action::after, .legacy-planet-stat-row::after { content: ''; position: absolute; bottom: -1px; left: -1px; width: 11px; height: 11px; border-bottom: 1px solid #1aa2bd; background: #002536; transform: skew(45deg); transform-origin: bottom left; }
+.legacy-planet-action > span:nth-child(2) { overflow-wrap: anywhere; }
+.legacy-planet-action:hover:not(:disabled) { background: #168daf22; }
+.legacy-planet-action:disabled { cursor: default; }
+.legacy-planet-action:disabled { opacity: 1; color: #dce8e9; }
+.legacy-planet-action-icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #cbd6cc; border-radius: 50%; background: rgba(3, 29, 41, .72); }
+.legacy-planet-action .legacy-circle { width: 60px; height: 60px; min-height: 60px; margin-right: 4px; }
+.legacy-planet-statistics { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-color: #ff8b00 #012331; padding-right: 4px; }
+.legacy-planet-stat-owner { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 57px; padding: 8px 10px; color: #0fe2f7; border-bottom: 1px solid #1aa2bd; font-size: 17px; }
+.legacy-planet-stat-owner strong { color: #fff; font-weight: 400; overflow-wrap: anywhere; }
+.legacy-planet-stat-owner svg { margin-left: auto; flex-shrink: 0; }
+.ui-redesign .legacy-planet-statistics .legacy-planet-stat-row { display: grid; grid-template-columns: 35px minmax(0, 1fr) 85px 38px; min-height: 61px; font-size: 17px; color: #04d4ed; }
+.ui-redesign .legacy-planet-statistics .legacy-planet-stat-row > strong { font-size: 17px; color: #fff; font-weight: 400; text-align: right; }
+.legacy-planet-rating { position: relative; height: 19px; color: #08718e; }
+.legacy-planet-rating > span { position: absolute; display: flex; top: 0; left: 0; height: 19px; overflow: hidden; }
+.legacy-planet-rating svg { flex: 0 0 17px; }
+.legacy-planet-rating > span + span { color: #fbef00; }
+.ui-redesign--planet-focus .legacy-chat-tab { visibility: hidden; }
+@keyframes legacy-planet-panel-in { from { opacity: 0; transform: translate(14px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+@media (max-width: 760px) {
+  .legacy-system-planet-label strong, .legacy-system-planet-label small { font-size: 11px; line-height: 13px; }
+  .legacy-focused-identity { left: 8px; grid-template-columns: 42px minmax(0,1fr); gap: 6px; }
+  .legacy-focused-identity > .legacy-circle { width: 34px; height: 34px; min-height: 34px; }
+  .legacy-focused-identity strong, .legacy-focused-identity small { font-size: 14px; line-height: 19px; }
+  .legacy-focused-fleets { margin-top: 5px; padding-left: 4px; }
+  .legacy-focused-fleets > span { font-size: 13px; gap: 5px; }
+  .legacy-planet-actions { top: 50%; height: min(598px, calc(100% - 28px)); }
+  .legacy-planet-actions .legacy-panel-title { flex-basis: 58px; min-height: 58px; gap: 6px; }
+  .legacy-planet-actions .legacy-panel-title h2 { font-size: 22px; }
+  .legacy-planet-actions .legacy-title-icon { flex-basis: 43px; width: 43px; }
+  .legacy-planet-actions .legacy-circle { width: 42px; height: 42px; min-height: 42px; }
+  .ui-redesign .legacy-planet-actions .legacy-planet-action { grid-template-columns: 27px minmax(0,1fr) 42px; gap: 5px; padding: 4px 2px; font-size: 14px; }
+  .legacy-planet-action-icon { width: 30px; height: 30px; }
+  .legacy-planet-action-icon svg { width: 23px; height: 23px; }
+  .legacy-planet-action-list { grid-template-rows: repeat(5, minmax(0,1fr)); }
+  .legacy-planet-stat-row { grid-template-columns: 26px minmax(0,1fr) 70px 31px; gap: 5px; min-height: 51px; padding: 5px 1px; font-size: 14px; }
+  .legacy-planet-stat-row > strong { font-size: 14px; }
+  .legacy-planet-rating svg { width: 14px; flex-basis: 14px; }
+  .legacy-planet-stat-owner { font-size: 14px; min-height: 43px; padding-inline: 0; }
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .legacy-focused-identity { max-width: 51%; }
+  .ui-redesign .legacy-planet-actions { left: 10px; right: 10px; top: 235px; bottom: 78px; width: auto; height: auto; transform: none; animation: legacy-planet-panel-in-mobile 260ms ease both; }
+  .legacy-system-planet-label { left: 50%; top: 100%; transform: translateX(-50%); text-align: center; }
+}
+@media (max-height: 500px) and (min-width: 541px) {
+  .ui-redesign .legacy-planet-actions { top: 50%; bottom: auto; width: 49%; height: calc(100% - 9px); }
+  .legacy-planet-actions > .legacy-panel-content { padding: 2px 7px 5px; }
+  .legacy-planet-action-list { grid-template-rows: repeat(5, minmax(41px,1fr)); }
+}
+@keyframes legacy-planet-panel-in-mobile { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+.legacy-system-planet .original-planet-threat-marker{width:34%;max-width:95px;aspect-ratio:10/9}
+.legacy-system-planet img.is-threatened{filter:drop-shadow(0 0 10px #ff163e) drop-shadow(0 0 24px #ff163e)}
+.legacy-focused-fleets .original-planet-incoming{color:#00daf0}
+.legacy-focused-fleets .original-planet-incoming>.legacy-glyph{color:#ff163e}
+.legacy-focused-fleets .original-planet-incoming>b{color:#fff000;font-weight:400}
+.legacy-stat-building-glyph{display:block;object-fit:contain}
+.legacy-system-planet-order{position:absolute;right:100%;top:50%;transform:translate(-4px,-50%);width:32px;height:32px;pointer-events:none;filter:drop-shadow(0 1px 3px #000)}
+.legacy-system-planet .legacy-system-planet-order img{display:block;width:32px;height:32px;object-fit:contain;border-radius:0;transform:none;filter:none}

@@ -1,0 +1,21 @@
+.original-planet-threat-marker {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  display: block;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.original-planet-threat-marker,
+.original-planet-threat-marker * {
+  pointer-events: none;
+}
+
+.original-planet-threat-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px #0008);
+}

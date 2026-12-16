@@ -1,0 +1,20 @@
+{
+  "name": "@gofa/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gofa/content": "workspace:*",
+    "@gofa/contracts": "workspace:*",
+    "@gofa/domain": "workspace:*",
+    "@gofa/persistence": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "tsx": "^4.23.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

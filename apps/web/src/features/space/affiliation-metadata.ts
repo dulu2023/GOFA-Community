@@ -1,4 +1,4 @@
-import type { ViewerAffiliation } from "#contracts";
+import type { ViewerAffiliation } from "@gofa/contracts";
 
 export const AFFILIATION_COLORS: Record<ViewerAffiliation, string> = {
   self: "#22cce8",

@@ -1,0 +1,2 @@
+ALTER TABLE "structure_function_jobs" ADD COLUMN "actor_id" text NOT NULL;--> statement-breakpoint
+ALTER TABLE "structure_function_jobs" ADD CONSTRAINT "structure_function_jobs_actor_id_players_id_fk" FOREIGN KEY ("actor_id") REFERENCES "public"."players"("id") ON DELETE restrict ON UPDATE no action;

@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "structure_function_jobs_planet_recent_idx" ON "structure_function_jobs" USING btree ("planet_id",coalesce("terminal_at", "claimed_at", "completes_at") desc,"id" desc);

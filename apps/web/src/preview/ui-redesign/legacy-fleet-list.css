@@ -1,0 +1,371 @@
+.legacy-panel-content.legacy-fleet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.legacy-fleet-list {
+  --fleet-line: #229ab5;
+  --fleet-muted: #16dff5;
+  --fleet-yellow: #fff000;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  color: #f4f9fa;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+.legacy-fleet-list *,
+.legacy-fleet-list *::before,
+.legacy-fleet-list *::after { box-sizing: border-box; }
+
+.legacy-fleet-list__section-title,
+.legacy-fleet-list__section-end {
+  position: relative;
+  isolation: isolate;
+  width: 50%;
+  min-height: 49px;
+  margin: 0;
+  padding: 14px 0 8px 8%;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  background: linear-gradient(var(--fleet-line), var(--fleet-line)) left bottom / calc(100% - 32px) 1px no-repeat;
+}
+
+.legacy-fleet-list__section-title::before,
+.legacy-fleet-list__section-end::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 32px 3px 0;
+  height: 22px;
+  background: repeating-linear-gradient(-45deg, #16709165 0 12px, transparent 12px 18px);
+  mask-image: linear-gradient(90deg, #000 45%, transparent);
+}
+
+.legacy-fleet-list__section-title::after,
+.legacy-fleet-list__section-end::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 33px;
+  height: 33px;
+  background: linear-gradient(135deg, transparent 49%, var(--fleet-line) 50% 51%, transparent 52%);
+}
+
+.fleet-cluster-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px 2px -8px -5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.fleet-cluster-toggle img { width: 100%; height: 100%; object-fit: contain; }
+.fleet-cluster-toggle:hover:not(:disabled),
+.fleet-cluster-toggle:focus-visible { filter: brightness(1.18) drop-shadow(0 0 4px #49d8e8); }
+.fleet-cluster-toggle:focus-visible { outline: 1px solid #9ef6ff; outline-offset: -4px; }
+.fleet-cluster-toggle:disabled { opacity: .45; cursor: not-allowed; }
+.legacy-fleet-list__section-title--cluster {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding-top: 8px;
+  padding-right: 38px;
+  padding-bottom: 5px;
+}
+.legacy-fleet-list__section-title--cluster.has-selection {
+  gap: 6px;
+}
+.legacy-fleet-list__section-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fleet-cluster-collapse {
+  align-self: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #d8fbff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.fleet-cluster-collapse:hover,
+.fleet-cluster-collapse:focus-visible {
+  background: transparent;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fleet-cluster-collapse:focus-visible { outline: 1px solid #9ef6ff; outline-offset: -2px; }
+
+.legacy-fleet-list__row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 116px minmax(0, 1.35fr) 80px 170px 78px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 86px;
+  padding: 0 4px 0 2px;
+  border-bottom: 1px solid #2191ac36;
+  background: transparent;
+}
+
+.legacy-fleet-list__row > * { min-width: 0; }
+.legacy-fleet-list__row.is-multiselect { grid-template-columns:62px 48px minmax(0,1fr) 116px minmax(0,1.35fr) 80px 170px; }
+.legacy-fleet-list__selection { display:grid;place-items:center; }
+.legacy-fleet-list__selection input { appearance:none;width:54px;height:54px;border:0;cursor:pointer;background:url('/assets/preview-ui/carrier-controls/avoid.svg') center/contain no-repeat; }
+.legacy-fleet-list__selection input:checked { background-image:url('/assets/preview-ui/carrier-controls/avoid-checked.svg'); }
+.legacy-fleet-list__selection input:focus-visible { outline:2px solid #ffb900; }
+.legacy-fleet-list__row.is-unavailable :is(button,input) { filter:grayscale(1);opacity:.5;cursor:default; }
+.fleet-selection-footer { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-shrink:0;padding:8px;border-top:1px solid #00c1d8; }
+.fleet-selection-footer button { display:flex;align-items:center;gap:10px;background:none;border:0;color:white;font:inherit;cursor:pointer; }
+.fleet-selection-footer img { width:62px;height:62px; }
+.fleet-selection-footer button:disabled { opacity:.45;cursor:default; }
+.fleet-selection-footer--manage{gap:8px}
+.fleet-selection-footer--manage button{white-space:nowrap}
+.fleet-selection-footer--manage button:nth-child(2){margin-left:auto}
+.fleet-selection-sort-icon{position:relative;display:grid;place-items:center;width:62px;height:62px;flex-shrink:0;background:url('/assets/preview-ui/carrier-controls/confirm.svg') center/contain no-repeat}
+.fleet-selection-sort-icon::before{content:'';position:absolute;inset:19px;border-radius:50%;background:#fff}
+.fleet-selection-sort-icon svg{position:relative;width:28px;height:28px;fill:none;stroke:#050909;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.live-scan-picker .fleet-selection-footer--dispatch button{white-space:nowrap;font-size:clamp(12px,1.7vw,22px);gap:6px}
+@media(max-width:600px){.fleet-selection-footer--dispatch{gap:3px;padding:6px 0}.fleet-selection-footer--dispatch img,.fleet-selection-sort-icon{width:38px;height:38px}.fleet-selection-sort-icon::before{inset:11px}.fleet-selection-sort-icon svg{width:18px;height:18px}.fleet-selection-footer--dispatch button{gap:2px}}
+@media(max-width:600px){
+ .live-scan-picker>.legacy-panel-title--with-control{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;padding:8px 4px;min-height:112px;flex-shrink:0}
+ .live-scan-picker>.legacy-panel-title--with-control>.legacy-title-icon{display:none}
+ .live-scan-picker>.legacy-panel-title--with-control>.legacy-fleet-switch{grid-column:1;grid-row:1;margin:0;width:190px;min-width:0;height:52px;gap:6px}
+ .live-scan-picker>.legacy-panel-title--with-control>.legacy-circle{grid-column:2;grid-row:1}
+ .live-scan-picker>.legacy-panel-title--with-control>.legacy-title-copy{grid-column:1/-1;grid-row:2;min-width:0;padding:0}
+ .live-scan-picker>.legacy-panel-title--with-control h2{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+}
+@media(max-width:900px){.legacy-fleet-list__row.is-multiselect{grid-template-columns:45px 32px minmax(0,1fr) 80px minmax(0,1fr) 58px minmax(100px,1fr);gap:4px}.legacy-fleet-list__selection input{width:43px;height:43px}}
+@media(max-width:600px){.legacy-fleet-list__row.is-multiselect{grid-template-columns:36px 30px minmax(0,1fr) 62px 36px;grid-template-areas:'select badge name vessel planet' 'select destination destination metrics metrics'}.legacy-fleet-list__selection{grid-area:select}.legacy-fleet-list__selection input{width:36px;height:36px}.fleet-selection-footer img{width:42px;height:42px}.fleet-selection-footer--manage{gap:2px;padding-inline:2px}.fleet-selection-footer--manage button{gap:1px;font-size:12px}.fleet-selection-footer--manage img{width:36px;height:36px}}
+
+.legacy-fleet-list__row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 0;
+  width: 50%;
+  height: 21px;
+  background: repeating-linear-gradient(-45deg, #89975453 0 12px, transparent 12px 18px);
+  mask-image: linear-gradient(90deg, #000 40%, transparent);
+  pointer-events: none;
+}
+
+.legacy-fleet-list__row::after {
+  content: "+　 　　 +　　 　　　+ 　　 　　　 + 　 　　　+";
+  position: absolute;
+  z-index: -1;
+  bottom: -11px;
+  left: 8%;
+  right: 5%;
+  overflow: hidden;
+  color: #1682a46e;
+  font-size: 19px;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.legacy-fleet-list__row:last-of-type { border-bottom-color: var(--fleet-line); }
+.legacy-fleet-list__badge { display: grid; place-items: center; }
+.legacy-fleet-list__insignia { display: block; width: 42px; height: 46px; }
+
+.legacy-fleet-list__name strong,
+.legacy-fleet-list__name small,
+.legacy-fleet-list__destination strong,
+.legacy-fleet-list__destination small {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  font-weight: 400;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px #001822;
+}
+
+.legacy-fleet-list__name strong,
+.legacy-fleet-list__destination strong { font-size: 20px; }
+.legacy-fleet-list__name small { margin-top: 4px; color: var(--fleet-muted); font-size: 18px; }
+.legacy-fleet-list__destination { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding-left: 4px; }
+.legacy-fleet-list__destination::before { content: ""; position: absolute; left: -1px; top: 20%; bottom: 20%; width: 1px; background: linear-gradient(transparent, #bbdee1b0 30% 65%, transparent); }
+.legacy-fleet-list__destination small { color: var(--fleet-yellow); font-size: 20px; }
+.legacy-fleet-list__eta-line{display:flex;align-items:center;gap:12px;min-width:0;white-space:nowrap}
+.legacy-fleet-list__eta-line .original-battle-time{font-size:20px}
+.legacy-fleet-list__row.has-battle-time .legacy-fleet-list__eta-line>small{color:#ff9900}
+
+.legacy-fleet-list__vessel,
+.legacy-fleet-list__planet,
+.legacy-fleet-list__arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  justify-self: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.legacy-fleet-list__vessel:hover { filter: brightness(1.2); }
+.legacy-fleet-list__vessel-symbol { position:absolute; inset:0; z-index:1; display:grid; place-items:center; pointer-events:none; color:#f0fcff; filter:drop-shadow(0 2px 2px #012337); }
+.legacy-fleet-list__vessel-symbol svg { width:56%; height:56%; }
+.legacy-fleet-list__vessel:focus-visible { outline: 2px solid #4de4f4; outline-offset: -3px; }
+
+.legacy-fleet-list__vessel::before,
+.legacy-fleet-list__planet::before,
+.legacy-fleet-list__arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 14deg, #83a8ad6b 0 62deg, transparent 62deg 85deg, #83a8ad6b 85deg 156deg, transparent 156deg 179deg, #83a8ad6b 179deg 237deg, transparent 237deg 260deg, #83a8ad6b 260deg 336deg, transparent 336deg);
+  mask: radial-gradient(circle, transparent 58%, #000 59% 71%, transparent 72%);
+  pointer-events: none;
+}
+
+.legacy-fleet-list__vessel::after,
+.legacy-fleet-list__arrow::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px solid #7299a13d;
+  outline: 2px solid #081f305e;
+  background: conic-gradient(from 32deg, #98b6ba61 0 82deg, transparent 82deg 106deg, #98b6ba61 106deg 231deg, transparent 231deg 263deg, #98b6ba61 263deg 325deg, transparent 325deg);
+  mask: radial-gradient(circle, transparent 58%, #000 59%);
+  pointer-events: none;
+}
+
+.legacy-fleet-list__vessel-disc {
+  width: 54px;
+  height: 54px;
+  border: 2px solid #3bdef0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #07293b, 0 0 0 5px #479aafb3;
+  background: radial-gradient(circle at 43% 29%, #edffff 0 12%, #8ad2dd 30%, #167194 54%, #032a42 74%);
+}
+
+.legacy-fleet-list__vessel > img { position: absolute; z-index: 1; width: 116px; max-width: none; height: 78px; object-fit: contain; transform: rotate(11deg) scaleX(-1); filter: drop-shadow(0 2px 1px #001c2a); pointer-events: none; }
+.legacy-fleet-list__warning { position: absolute; z-index: 2; top: 4px; left: -8px; width: 21px; height: 25px; color: var(--fleet-yellow); }
+.legacy-fleet-list__moving { position: absolute; z-index: 2; bottom: -2px; right: -2px; width: 39px; height: 25px; color: #f4fcff; }
+.legacy-fleet-list__planet > img { width: 58px; height: 58px; object-fit: contain; border-radius: 50%; box-shadow: 0 0 0 2px #779ba587, 0 0 0 4px #274c5d; }
+
+.legacy-fleet-list__metrics { display: grid; gap: 3px; }
+.legacy-fleet-list__metric { display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: center; gap: 4px; min-width: 0; }
+.legacy-fleet-list__metric-icon { display: block; width: 27px; height: 25px; color: #f1f9fa; }
+.legacy-fleet-list__metric-copy { min-width: 0; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.legacy-fleet-list__metric-compact { display: none; }
+.legacy-fleet-list__meter { display: block; width: 100%; height: 6px; margin-top: 1px; background: #022f4059; }
+.legacy-fleet-list__meter > i { display: block; height: 100%; background: linear-gradient(90deg, #0c728b, #00c6e3 76%, #167992); }
+
+.legacy-fleet-list__arrow { padding: 0; color: #001620; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.legacy-fleet-list__arrow-face { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #143743; border-radius: 50%; background: #f7ffff; box-shadow: 0 0 0 2px #8bbfc6, 0 0 0 4px #0b526d, 0 0 0 5px #36b6cb; }
+.legacy-fleet-list__arrow .legacy-glyph { width: 30px; height: 30px; }
+.legacy-fleet-list__arrow:hover { filter: brightness(1.25); }
+.legacy-fleet-list__arrow:focus-visible { outline: 2px solid #f4ee8a; outline-offset: -2px; }
+.legacy-fleet-list__arrow:active .legacy-fleet-list__arrow-face { background: #b9edf4; }
+.legacy-fleet-list__section-end { min-height: 34px; padding: 0; }
+
+@media (max-width: 760px) {
+  .legacy-fleet-list__row { grid-template-columns: 34px minmax(0, .9fr) 82px minmax(0, 1fr) 60px minmax(0, 1.06fr) 58px; min-height: 72px; gap: 5px; padding-inline: 1px; }
+  .legacy-fleet-list__section-title { min-height: 39px; padding-top: 10px; padding-bottom: 6px; font-size: 17px; }
+  .legacy-fleet-list__insignia { width: 32px; height: 37px; }
+  .legacy-fleet-list__name strong,
+  .legacy-fleet-list__destination strong { font-size: 16px; }
+  .legacy-fleet-list__name small { font-size: 13px; }
+  .legacy-fleet-list__destination small { font-size: 15px; }
+  .legacy-fleet-list__eta-line{gap:7px}
+  .legacy-fleet-list__eta-line .original-battle-time{font-size:15px}
+  .legacy-fleet-list__vessel,
+  .legacy-fleet-list__planet,
+  .legacy-fleet-list__arrow { width: 58px; height: 58px; }
+  .legacy-fleet-list__vessel-disc { width: 39px; height: 39px; }
+  .legacy-fleet-list__vessel > img { width: 85px; height: 58px; }
+  .legacy-fleet-list__warning { top: 1px; left: -5px; width: 15px; height: 19px; }
+  .legacy-fleet-list__moving { width: 27px; height: 20px; }
+  .legacy-fleet-list__planet > img { width: 44px; height: 44px; }
+  .legacy-fleet-list__metric { grid-template-columns: 21px minmax(0, 1fr); gap: 2px; }
+  .legacy-fleet-list__metric-icon { width: 21px; height: 22px; }
+  .legacy-fleet-list__metric-copy { font-size: 12px; }
+  .legacy-fleet-list__metric-full { display: none; }
+  .legacy-fleet-list__metric-compact { display: inline; }
+  .legacy-fleet-list__meter { height: 4px; }
+  .legacy-fleet-list__arrow-face { width: 35px; height: 35px; }
+  .legacy-fleet-list__arrow .legacy-glyph { width: 24px; height: 24px; }
+}
+
+@media (max-width: 600px) {
+  .legacy-fleet-list__section-title { width: 75%; padding-left: 12%; font-size: 16px; }
+  .legacy-fleet-list__section-title--cluster { gap: 5px; padding-top: 6px; padding-right: 34px; padding-bottom: 4px; }
+  .legacy-fleet-list__section-title--cluster .fleet-cluster-toggle { width: 38px; height: 38px; margin: -5px 0 -5px -4px; }
+  .fleet-cluster-collapse { min-width: 42px; min-height: 38px; padding-inline: 4px; font-size: 13px; }
+  .legacy-fleet-list__row {
+    grid-template-columns: 32px minmax(0, 1fr) 62px 36px 46px;
+    grid-template-areas: "badge name vessel planet action" "destination destination metrics metrics action";
+    grid-template-rows: 54px 40px;
+    gap: 3px 4px;
+    min-height: 110px;
+    padding: 5px 0 8px;
+  }
+  .legacy-fleet-list__row::before { top: 31px; width: 68%; height: 17px; }
+  .legacy-fleet-list__badge { grid-area: badge; }
+  .legacy-fleet-list__name { grid-area: name; }
+  .legacy-fleet-list__name strong { font-size: 15px; }
+  .legacy-fleet-list__name small { margin-top: 3px; font-size: 11px; }
+  .legacy-fleet-list__vessel { grid-area: vessel; width: 52px; height: 52px; }
+  .legacy-fleet-list__vessel > img { width: 68px; height: 53px; }
+  .legacy-fleet-list__vessel-disc { width: 34px; height: 34px; }
+  .legacy-fleet-list__destination { grid-area: destination; gap: 2px; padding-left: 5px; padding-right: 4px; }
+  .legacy-fleet-list__destination::before { top: 4px; bottom: 4px; }
+  .legacy-fleet-list__destination strong { font-size: 14px; }
+  .legacy-fleet-list__destination small { font-size: 13px; }
+  .legacy-fleet-list__eta-line{gap:5px}
+  .legacy-fleet-list__eta-line .original-battle-time{font-size:13px}
+  .legacy-fleet-list__planet { grid-area: planet; width: 36px; height: 36px; }
+  .legacy-fleet-list__planet > img { width: 27px; height: 27px; box-shadow: 0 0 0 1px #779ba587, 0 0 0 2px #274c5d; }
+  .legacy-fleet-list__metrics { grid-area: metrics; gap: 1px; }
+  .legacy-fleet-list__metric { grid-template-columns: 17px minmax(0, 1fr); gap: 2px; }
+  .legacy-fleet-list__metric-icon { width: 17px; height: 18px; }
+  .legacy-fleet-list__metric-copy { font-size: 10px; line-height: 1.1; }
+  .legacy-fleet-list__meter { height: 3px; }
+  .legacy-fleet-list__arrow { grid-area: action; width: 46px; height: 58px; }
+  .legacy-fleet-list__arrow::before { inset: 6px 0; }
+  .legacy-fleet-list__arrow::after { inset: 10px 4px; }
+  .legacy-fleet-list__arrow-face { width: 29px; height: 29px; border-width: 2px; box-shadow: 0 0 0 1px #8bbfc6, 0 0 0 3px #0b526d, 0 0 0 4px #36b6cb; }
+  .legacy-fleet-list__arrow .legacy-glyph { width: 21px; height: 21px; }
+  .legacy-fleet-list__section-end { width: 75%; min-height: 26px; }
+}

@@ -1,0 +1,11 @@
+/* Same 1.32 correction used in the planet list: the sphere occupies ~76%
+   of the HD canvas. Scale proportionally at every responsive icon size. */
+.legacy-fleet-list__planet > img.planet-thumbnail--citadel,
+.original-info-planet img.planet-thumbnail--citadel,
+.ui-redesign .original-movement-route .original-movement-planet img.planet-thumbnail--citadel {
+  transform: scale(1.32);
+  transform-origin: center;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
