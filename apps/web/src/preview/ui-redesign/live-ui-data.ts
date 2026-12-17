@@ -17,7 +17,13 @@ export function planetAppearance(planet:SectorSnapshot['systems'][number]['plane
 }
 export const carrierName=(fleet:Fleet)=>fleet.name??({carrierMk1:"航母 MK I",carrierMk2:"航母 MK II",carrierMk3:"航母 MK III",carrierVoid:"VOID 航母"})[fleet.carrierModel];
 export function livePlanets(sector:SectorSnapshot,viewerId:string,commanderName:string,fleets:readonly Fleet[],viewerSpecies:PlayerSpecies):PreviewPlanet[]{
- return sector.systems.flatMap(system=>system.planets.map(planet=>({id:planet.id,name:planet.name,systemName:system.name,kind:planetAppearance(planet)[0],image:planetAppearance(planet)[1],owner:planet.ownerId===viewerId?commanderName:planet.ownerId?"归属资料读取中":"",own:planet.ownerId===viewerId,slots:planet.slots,abundance:[planet.abundance.metal,planet.abundance.gas,planet.abundance.crystal] as const,fleets:fleets.filter(f=>f.ownerId===viewerId&&f.stationedPlanetId===planet.id&&f.status!=="destroyed").length,liveStats:{speciesBonus:(speciesPlanetAffinity(planet.planetType,viewerSpecies).bonusPpm-10_000)/10_000,efficiency:planet.efficiency,headquartersLevel:null,alliedFleets:null}})));
+ const fleetCountByPlanet=new Map<string,number>();
+ for(const fleet of fleets){
+  if(fleet.ownerId!==viewerId||fleet.status==="destroyed"||!fleet.stationedPlanetId)continue;
+  const planetId=fleet.stationedPlanetId;
+  fleetCountByPlanet.set(planetId,(fleetCountByPlanet.get(planetId)??0)+1);
+ }
+ return sector.systems.flatMap(system=>system.planets.map(planet=>({id:planet.id,name:planet.name,systemName:system.name,kind:planetAppearance(planet)[0],image:planetAppearance(planet)[1],owner:planet.ownerId===viewerId?commanderName:planet.ownerId?"归属资料读取中":"",own:planet.ownerId===viewerId,slots:planet.slots,abundance:[planet.abundance.metal,planet.abundance.gas,planet.abundance.crystal] as const,fleets:fleetCountByPlanet.get(planet.id)??0,liveStats:{speciesBonus:(speciesPlanetAffinity(planet.planetType,viewerSpecies).bonusPpm-10_000)/10_000,efficiency:planet.efficiency,headquartersLevel:null,alliedFleets:null}})));
 }
 const compact=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
 export function liveStarRows(planets:readonly PreviewPlanet[],overview:PlanetOverview,now=Date.now()):StarListRow[]{
@@ -40,9 +46,13 @@ export function liveStarRows(planets:readonly PreviewPlanet[],overview:PlanetOve
 }
 export function liveFleetRows(fleets:readonly Fleet[],planets:readonly PreviewPlanet[],movements:readonly OwnFleetMovement[]=[],now=Date.now(),missions:readonly ScanMissionLiveItem[]=[]):FleetListRow[]{
  const byId=new Map(planets.map(p=>[p.id,p]));
+ const moveByFleet=new Map<string,OwnFleetMovement>();
+ for(const movement of movements)if(!moveByFleet.has(movement.fleetId))moveByFleet.set(movement.fleetId,movement);
+ const execByFleet=new Map<string,ScanMissionLiveItem>();
+ for(const mission of missions)if(mission.status==='executing'&&mission.fleetId&&!execByFleet.has(mission.fleetId))execByFleet.set(mission.fleetId,mission);
  return fleets.filter(f=>f.status!=="destroyed").map(f=>{
-  const movement=movements.find(m=>m.fleetId===f.id);
-  const mission=f.status==='traveling'?missions.find(m=>m.fleetId===f.id&&m.status==='executing'):undefined;
+  const movement=moveByFleet.get(f.id);
+  const mission=f.status==='traveling'?execByFleet.get(f.id):undefined;
   const planet=byId.get(movement?.targetPlanetId??mission?.planetId??f.stationedPlanetId??"");
   const remaining=mission?.completesAt?Date.parse(mission.completesAt)-now:null;
 const movementRemaining=movement?Date.parse(movement.dueAt)-now:null;
