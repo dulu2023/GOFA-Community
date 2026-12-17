@@ -1944,6 +1944,13 @@ export const FleetDispatchBatchSchema = z.object({
   orderIds: z.array(z.string().min(1)).min(2)
 }).strict();
 
+/** Compact acknowledgement used by the dispatch UI for large batches. */
+export const FleetDispatchBatchAckSchema = z.object({
+  batchId: z.string().min(1),
+  accepted: z.number().int().min(2),
+  dueAt: z.string().datetime()
+}).strict();
+
 export const CarrierUpgradeRequestSchema = z.object({
   godstoneType: z.enum(GODSTONE_TYPES),
   expectedLevel: z.number().int().min(0).max(CONTRACT_MAX_CARRIER_LEVEL),
@@ -2357,6 +2364,7 @@ export type FleetGroup = z.infer<typeof FleetGroupSchema>;
 export type FleetGroupMutationRequest = z.infer<typeof FleetGroupMutationRequestSchema>;
 export type FleetDispatchBatchRequest = z.infer<typeof FleetDispatchBatchRequestSchema>;
 export type FleetDispatchBatch = z.infer<typeof FleetDispatchBatchSchema>;
+export type FleetDispatchBatchAck = z.infer<typeof FleetDispatchBatchAckSchema>;
 export type CarrierUpgradeRequest = z.infer<typeof CarrierUpgradeRequestSchema>;
 export type CarrierUpgradeResult = z.infer<typeof CarrierUpgradeResultSchema>;
 export type TravelLeg = z.infer<typeof TravelLegSchema>;

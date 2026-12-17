@@ -23,12 +23,8 @@ const dispatchStorageKey=(playerId:string|undefined,kind:DispatchKind,suffix:str
 function readDispatchScroll(key:string){try{const value=Number(sessionStorage.getItem(key));return Number.isFinite(value)&&value>=0?value:0;}catch{return 0;}}
 function writeDispatchScroll(key:string,value:number){try{sessionStorage.setItem(key,String(Math.max(0,value)));}catch{/* Storage can be unavailable in restricted browser modes. */}}
 export function LiveDispatchPanel({playerId,client, target, kind, planets, missions=[], movements=[], onChanged, onClose, onNotice}: {playerId?:string;missions?:readonly ScanMissionLiveItem[];movements?:readonly OwnFleetMovement[];client: ApiClient; target: PreviewPlanet; kind: DispatchKind; planets: readonly PreviewPlanet[]; onChanged(): void; onClose(): void; onNotice?(message:string):void}) {
-  const state = useLiveDispatch(client, target.id, kind, onChanged, orders=>{
-    const dueAt=orders.reduce(
-      (maximum, order)=>Math.max(maximum,Date.parse(order.dueAt)),
-      0
-    );
-    onNotice?.(`${orders.length} 支舰队已派遣 · 到达 ${new Date(dueAt).toLocaleTimeString("zh-CN")}`);
+  const state = useLiveDispatch(client, target.id, kind, onChanged, summary=>{
+    onNotice?.(`${summary.count} 支舰队已派遣 · 到达 ${new Date(summary.dueAt).toLocaleTimeString("zh-CN")}`);
     onClose();
   });
   const [multiple, setMultiple] = useState(false), [checked, setChecked] = useState<string[]>([]), [speed, setSpeed] = useState(100), [syncArrival, setSyncArrival] = useState(true);

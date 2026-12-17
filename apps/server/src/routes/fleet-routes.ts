@@ -10,6 +10,7 @@ import {
   FleetLoadoutTransferRequestSchema,
   FleetOrderRequestSchema,
   FleetDispatchBatchRequestSchema,
+  FleetDispatchBatchAckSchema,
   FleetDispatchBatchSchema,
   FleetOrderSchema,
   FleetRecallRequestSchema,
@@ -633,7 +634,19 @@ export function registerFleetRoutes(app: FastifyInstance, options: RouteOptions)
         }
       });
       audit.finish(result.replayed ? "replayed" : "accepted");
-      return reply.code(result.replayed ? 200 : 201).send({
+      const statusCode = result.replayed ? 200 : 201;
+      if ((request.query as { summary?: unknown } | undefined)?.summary === "1") {
+        const dueAtMs = result.orders.reduce(
+          (maximum, order) => Math.max(maximum, Date.parse(order.dueAt)),
+          0
+        );
+        return reply.code(statusCode).send(FleetDispatchBatchAckSchema.parse({
+          batchId: result.batch.id,
+          accepted: result.orders.length,
+          dueAt: new Date(dueAtMs).toISOString()
+        }));
+      }
+      return reply.code(statusCode).send({
         batch: FleetDispatchBatchSchema.parse(result.batch),
         orders: FleetOrderSchema.array().parse(result.orders)
       });

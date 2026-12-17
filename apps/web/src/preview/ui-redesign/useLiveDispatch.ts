@@ -1,6 +1,6 @@
 import { createCommandKey } from "../../api/command-key.js";
 import {useCallback, useEffect, useRef, useState} from "react";
-import {FleetAvoidanceSchema, FleetGroupSchema, FleetLoadoutSnapshotSchema, FleetOrderSchema, type FleetOrder, type FleetComposition, type FleetDispatchCandidates, type FleetGroup, type FleetLoadoutSnapshot, type FleetOrderRequest, type TravelPlan} from "@gofa/contracts";
+import {FleetAvoidanceSchema, FleetDispatchBatchAckSchema, FleetGroupSchema, FleetLoadoutSnapshotSchema, FleetOrderSchema, type FleetComposition, type FleetDispatchCandidates, type FleetGroup, type FleetLoadoutSnapshot, type FleetOrderRequest, type TravelPlan} from "@gofa/contracts";
 import {ApiError, type ApiClient} from "../../api/client.js";
 import {FleetSchema,type Fleet} from '@gofa/contracts';
 
@@ -12,12 +12,13 @@ export type DispatchEntry = {
   loadout?: FleetLoadoutSnapshot;
 };
 export type DispatchDraft = FleetComposition & {spyDrones: number};
+export type DispatchCompletion = {count: number; dueAt: string};
 const key = createCommandKey;
 const initialDraft = (entry: DispatchEntry): DispatchDraft => ({ships: {...entry.fleet.ships}, troops: entry.fleet.troops, cargo: {...entry.fleet.cargo}, spyDrones: entry.fleet.spyDrones ?? 0});
 
 /** A mounted instance represents one target/action. Commands retain their payload
  * and keys across ambiguous network errors, including the separate refit step. */
-export function useLiveDispatch(client: ApiClient, targetPlanetId: string, kind: DispatchKind, onChanged: () => void, onComplete: (orders:FleetOrder[]) => void) {
+export function useLiveDispatch(client: ApiClient, targetPlanetId: string, kind: DispatchKind, onChanged: () => void, onComplete: (summary: DispatchCompletion) => void) {
   const [candidates, setCandidates] = useState<FleetDispatchCandidates>([]);
   const [residentFleets,setResidentFleets]=useState<Fleet[]>([]);
   const [groups, setGroups] = useState<FleetGroup[]>([]);
@@ -142,13 +143,15 @@ export function useLiveDispatch(client: ApiClient, targetPlanetId: string, kind:
         if (active.current) onChanged();
       }
       if (!active.current) return;
-      let accepted:FleetOrder[];
+      let accepted:DispatchCompletion;
       if (tx.orders.length > 1) {
-        const payload = await client.command<{orders: unknown}>("/api/fleet-order-batches", {orders: tx.orders, syncMode: tx.syncMode, idempotencyKey: tx.batchKey});
-        const orders = FleetOrderSchema.array().parse(payload.orders);
-        if (orders.length !== tx.orders.length) throw new Error("舰队群响应数量不一致，请重试核实");
-        accepted=orders;
-      } else accepted=[FleetOrderSchema.parse(await client.command<unknown>("/api/fleet-orders", tx.orders[0]!))];
+        const ack = FleetDispatchBatchAckSchema.parse(await client.command<unknown>("/api/fleet-order-batches?summary=1", {orders: tx.orders, syncMode: tx.syncMode, idempotencyKey: tx.batchKey}));
+        if (ack.accepted !== tx.orders.length) throw new Error("舰队群响应数量不一致，请重试核实");
+        accepted={count: ack.accepted, dueAt: ack.dueAt};
+      } else {
+        const order = FleetOrderSchema.parse(await client.command<unknown>("/api/fleet-orders", tx.orders[0]!));
+        accepted={count: 1, dueAt: order.dueAt};
+      }
       if (active.current) {onChanged(); onComplete(accepted);}
     } catch (cause) {if (active.current) {
       setError(cause instanceof Error ? cause.message : "派遣未确认，请重试同一命令");
