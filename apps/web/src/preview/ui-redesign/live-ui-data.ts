@@ -19,7 +19,7 @@ export const carrierName=(fleet:Fleet)=>fleet.name??({carrierMk1:"航母 MK I",c
 export function livePlanets(sector:SectorSnapshot,viewerId:string,commanderName:string,fleets:readonly Fleet[],viewerSpecies:PlayerSpecies):PreviewPlanet[]{
  const fleetCountByPlanet=new Map<string,number>();
  for(const fleet of fleets){
-  if(fleet.ownerId!==viewerId||fleet.status==="destroyed"||!fleet.stationedPlanetId)continue;
+  if(fleet.ownerId!==viewerId||fleet.status==="destroyed"||fleet.stationedPlanetId===null)continue;
   const planetId=fleet.stationedPlanetId;
   fleetCountByPlanet.set(planetId,(fleetCountByPlanet.get(planetId)??0)+1);
  }
@@ -58,6 +58,16 @@ export function liveFleetRows(fleets:readonly Fleet[],planets:readonly PreviewPl
 const movementRemaining=movement?Date.parse(movement.dueAt)-now:null;
 return {id:f.id,now,combatAt:movement?.kind==='attack'?(movement.combatAt??new Date(battleWindowAt(Date.parse(movement.dueAt))).toISOString()):undefined,name:carrierName(f),level:carrierLevelLabel(f.carrierModel,f.carrierLevel),target:mission?'正在执行任务':planet?.name??(movement?"航行中":f.status==="docked"?"母舰安全港":"位置资料未获取"),eta:remaining!==null?(remaining>0?formatRemainingDuration(remaining):'等待结算'):movementRemaining!==null?(movementRemaining>0?formatRemainingDuration(movementRemaining):'等待结算'):"",planet:planet?.image??"",planetId:planet?.id,power:fleetHangarLoad(f.ships),powerMax:f.capacity,cargo:fleetTonnageLoad(f),cargoMax:f.cargoCapacity,moving:f.status==="traveling"||!!movement,avoiding:f.avoidCombat,stone:f.carrierGodstoneType,vesselImage:carrierThumbnail(f.carrierModel)};
  });
+}
+// Build scan-picker rows once instead of rebuilding all indexes for each visible fleet.
+// Keep caller ID order and fall back to undefined for candidates missing from the roster.
+export function scanPickerFleetRows(ids:readonly string[], roster:ReadonlyMap<string,Fleet>, avoidance:ReadonlyMap<string,boolean>, planets:readonly PreviewPlanet[], now:number, missions:readonly ScanMissionLiveItem[]){
+ const visible=ids.flatMap(id=>{
+  const fleet=roster.get(id);
+  if(!fleet)return [];
+  return [avoidance.has(fleet.id)?{...fleet,avoidCombat:avoidance.get(fleet.id)}:fleet];
+ });
+ return new Map(liveFleetRows(visible,planets,[],now,missions).map(row=>[row.id,row]));
 }
 function typicalNearestSpacing(points:readonly {x:number;y:number}[]):number|null{
  if(points.length<2)return null;

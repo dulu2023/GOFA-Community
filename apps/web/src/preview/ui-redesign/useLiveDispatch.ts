@@ -1,6 +1,6 @@
 import { createCommandKey } from "../../api/command-key.js";
 import {useCallback, useEffect, useRef, useState} from "react";
-import {FleetAvoidanceSchema, FleetDispatchBatchAckSchema, FleetGroupSchema, FleetLoadoutSnapshotSchema, FleetOrderSchema, type FleetComposition, type FleetDispatchCandidates, type FleetGroup, type FleetLoadoutSnapshot, type FleetOrderRequest, type TravelPlan} from "@gofa/contracts";
+import {FleetAvoidanceSchema, FleetDispatchReceiptSchema, FleetGroupSchema, FleetLoadoutSnapshotSchema, FleetOrderSchema, type FleetComposition, type FleetDispatchCandidates, type FleetGroup, type FleetLoadoutSnapshot, type FleetOrderRequest, type TravelPlan} from "@gofa/contracts";
 import {ApiError, type ApiClient} from "../../api/client.js";
 import {FleetSchema,type Fleet} from '@gofa/contracts';
 
@@ -145,9 +145,14 @@ export function useLiveDispatch(client: ApiClient, targetPlanetId: string, kind:
       if (!active.current) return;
       let accepted:DispatchCompletion;
       if (tx.orders.length > 1) {
-        const ack = FleetDispatchBatchAckSchema.parse(await client.command<unknown>("/api/fleet-order-batches?summary=1", {orders: tx.orders, syncMode: tx.syncMode, idempotencyKey: tx.batchKey}));
+        const payload = await client.command<unknown>("/api/fleet-order-batches?summary=1", {
+          orders: tx.orders, syncMode: tx.syncMode, idempotencyKey: tx.batchKey
+        });
+        const receipt = FleetDispatchReceiptSchema.safeParse(payload);
+        if (!receipt.success) throw new Error("舰队群回执无法确认，请重试同一命令");
+        const ack = receipt.data;
         if (ack.accepted !== tx.orders.length) throw new Error("舰队群响应数量不一致，请重试核实");
-        accepted={count: ack.accepted, dueAt: ack.dueAt};
+        accepted = {count: ack.accepted, dueAt: ack.dueAt};
       } else {
         const order = FleetOrderSchema.parse(await client.command<unknown>("/api/fleet-orders", tx.orders[0]!));
         accepted={count: 1, dueAt: order.dueAt};

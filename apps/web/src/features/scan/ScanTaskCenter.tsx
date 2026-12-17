@@ -449,11 +449,9 @@ export function useScanTaskCenter({ client, identityKey, refreshSignal, onFleetC
   const candidateByFleetId = new Map(candidates.map((candidate) => [candidate.fleetId, candidate]));
   const rosterByFleetId = new Map(fleetRoster.map((fleet) => [fleet.id, fleet]));
   const selectedRewardSummary = visibleSelectedMission ? visibleRewardSummary(visibleSelectedMission) : null;
-  const visibleFleetIds = [
-    ...candidates.map((candidate) => candidate.fleetId),
-    ...fleetRoster.map((fleet) => fleet.id).filter((fleetId) => !candidateByFleetId.has(fleetId))
-  ].filter((fleetId, index, fleetIds) => fleetIds.indexOf(fleetId) === index
-    && rosterByFleetId.get(fleetId)?.status !== "destroyed");
+  // Insertion order keeps candidates first, followed by the rest of the roster.
+  const visibleFleetIds = [...new Set([...candidateByFleetId.keys(), ...rosterByFleetId.keys()])]
+    .filter(fleetId => rosterByFleetId.get(fleetId)?.status !== "destroyed");
 
   const clearSelection = () => {
     selectedMissionRef.current = null;

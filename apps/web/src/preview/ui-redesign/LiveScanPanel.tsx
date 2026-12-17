@@ -8,7 +8,7 @@ import {Title} from "./LegacyPanelChrome.js";
 import {LegacyGlyph} from "./LegacyGlyph.js";
 import {LegacyFleetListRows} from "./LegacyFleetListRows.js";
 import {OriginalLoadout} from "./OriginalLoadout.js";
-import {carrierName, liveFleetRows} from "./live-ui-data.js";
+import {carrierName, scanPickerFleetRows} from "./live-ui-data.js";
 import type {PreviewPlanet} from "./legacy-system-planets.js";
 import "./live-operations.css";
 import {durationLabel} from "./operation-time.js";
@@ -85,9 +85,10 @@ export function LiveScanPanel(props:ScanTaskCenterProps&{planets:readonly Previe
       tab={state.dispatchStage==="compose"?"ships":"cargo"} setTab={tab=>state.setDispatchStage(tab==="ships"?"compose":"payload")} pending={locked} readOnly={!loadout.editable} allowReadOnlyContinue onSave={()=>state.setDispatchStage("confirm")} onBack={()=>state.setDispatchStage("pick")} onClose={close}/>{error}</>;
   }
   if(state.dispatchStage==="pick"){
+    const byFleet=scanPickerFleetRows(state.visibleFleetIds,state.rosterByFleetId,avoidance,props.planets,now,liveMissions);
     const rows=state.visibleFleetIds.map(id=>{
-      const f=state.rosterByFleetId.get(id),c=state.candidateByFleetId.get(id);
-      const row=f?liveFleetRows([{...f,avoidCombat:avoidance.has(f.id)?avoidance.get(f.id):f.avoidCombat}],props.planets,[],now,liveMissions)[0]:undefined;
+      const c=state.candidateByFleetId.get(id);
+      const row=byFleet.get(id);
       return row?{...row,disabled:!c||locked,eta:c?durationLabel(c.totalDurationMs):row.eta||'不可派遣'}: {id,name:c?.carrierModel??"航母",level:"",target:c?.originPlanetName??"",eta:c?durationLabel(c.totalDurationMs):"",planet:"",power:0,powerMax:0,cargo:0,cargoMax:0,disabled:locked||!c,vesselImage:null};
     });
     return <div className="legacy-panel-content live-scan-picker"><Title icon={Ship} title="开始任务" onClose={close}/>{error}<LegacyFleetListRows groups={false} collapsedStorageKey={collapsedKey} scrollTop={readScanDispatchScroll(pickerScrollKey)} onScrollTopChange={value=>writeScanDispatchScroll(pickerScrollKey,value)} rows={rows} sections={groups.map(group=>({id:group.id,name:group.name,ids:group.fleetIds}))} onSelect={id=>void state.openComposition(id)} onShowcase={id=>void state.openComposition(id)}/>{!rows.length?<p className="live-operations-empty">没有可用航母</p>:null}<footer className="original-operation-footer"><button disabled={locked} onClick={()=>state.setDispatchStage("detail")}><img src="/assets/preview-ui/carrier-controls/previous.svg" alt=""/>返回任务</button></footer></div>;

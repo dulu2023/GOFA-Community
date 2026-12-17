@@ -2031,6 +2031,26 @@ export const FleetOrderSchema = z.object({
   idempotencyKey: z.string()
 });
 
+/** Match the latest arrival shown for independent and synchronized dispatches. */
+export function summarizeFleetDispatch(batchId: string, orders: readonly Pick<FleetOrder, "dueAt">[]): FleetDispatchBatchAck {
+  const latest = orders.reduce((max, order) => Math.max(max, Date.parse(order.dueAt)), -Infinity);
+  return FleetDispatchBatchAckSchema.parse({
+    batchId, accepted: orders.length, dueAt: new Date(latest).toISOString()
+  });
+}
+
+// Older servers ignore ?summary=1 and return the complete receipt after committing.
+// Accept that same response without issuing a second command.
+export const FleetDispatchReceiptSchema = z.union([
+  FleetDispatchBatchAckSchema,
+  z.object({
+    batch: FleetDispatchBatchSchema,
+    orders: z.array(FleetOrderSchema).min(2)
+  }).strict().refine(({ batch, orders }) =>
+    batch.orderIds.length === orders.length && orders.every((order, i) => batch.orderIds[i] === order.id)
+  ).transform(({ batch, orders }) => summarizeFleetDispatch(batch.id, orders))
+]);
+
 export const CoordinatedAttackStatusSchema = z.enum(["scheduled", "locked", "resolving", "completed", "cancelled"]);
 export const CoordinatedAttackEntryStatusSchema = z.enum(["joined", "left", "locked", "resolving", "completed", "rejected"]);
 export const CreateCoordinatedAttackRequestSchema = z.object({
