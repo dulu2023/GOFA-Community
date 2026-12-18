@@ -5,7 +5,10 @@ import { createApp } from "./app.js";
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error("DATABASE_URL is required");
 
-const db = createDatabase(databaseUrl);
+// The API process is the only writer that routinely waits behind long
+// dispatch transactions. Keep a larger pool than the 10-connection default so
+// bursty dispatcher requests do not queue before they even reach PostgreSQL.
+const db = createDatabase(databaseUrl, { max: 24 });
 const app = createApp({ db });
 serveCommunity(app);
 let closing = false;

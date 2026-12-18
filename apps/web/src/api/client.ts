@@ -30,6 +30,26 @@ type QueryOptions = {
   headers?: Readonly<Record<string, string>>;
 };
 
+// A command can fan out into several authoritative roster reads across the
+// runtime, dispatch panel and task center. Share one in-flight no-store fetch
+// for this short window, then remove it on the next invalidation so a newer
+// command never reuses a pre-write snapshot.
+const NO_STORE_COALESCE_MS = 500;
+
+type NoStoreInflight = {
+  domains: ReadonlySet<ReadDomain>;
+  expiresAt: number;
+  promise: Promise<unknown>;
+};
+
+function queryHeaderFingerprint(headers: Readonly<Record<string, string>> | undefined): string {
+  if (!headers) return "";
+  return Object.entries(headers)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([name, value]) => `${name.toLowerCase()}=${value}`)
+    .join("&");
+}
+
 export type ReadDomain = "map" | "identity" | "planet" | "fleet" | "scan" | "reports" | "social" | "session" | "mothership";
 const ALL_READ_DOMAINS: readonly ReadDomain[] = ["map", "identity", "planet", "fleet", "scan", "reports", "social", "session", "mothership"];
 
@@ -163,6 +183,7 @@ export class ApiClient {
   private dispatchReadEpoch = 0;
   private identityTransitions = 0;
   private readonly viewCache = new Map<string, { value: unknown; expiresAt: number }>();
+  private readonly noStoreInflight = new Map<string, NoStoreInflight>();
 
   /** For immediate read-only paint only; query() must still reconcile it. */
   public peekView<T = unknown>(path: string): T | null {
@@ -184,7 +205,23 @@ export class ApiClient {
 
   public query<T>(path: string, options?: QueryOptions): Promise<T> {
     const key = `${this.sessionIdentity ?? "anonymous"}:${path}`;
-    if (options?.cache === "no-store" || options?.signal) return this.request<T>("GET", path, undefined, options);
+    if (options?.cache === "no-store" || options?.signal) {
+      if (options?.cache === "no-store" && !options?.signal && isClientDedupableRead(path)) {
+        const coalesceKey = `${this.sessionIdentity ?? "anonymous"}:${path}:${queryHeaderFingerprint(options.headers)}`;
+        const shared = this.noStoreInflight.get(coalesceKey);
+        if (shared && shared.expiresAt > Date.now()) return shared.promise as Promise<T>;
+        const promise = this.request<T>("GET", path, undefined, options);
+        const expiresAt = Date.now() + NO_STORE_COALESCE_MS;
+        this.noStoreInflight.set(coalesceKey, { domains: readDomains(path), expiresAt, promise });
+        setTimeout(() => {
+          if (this.noStoreInflight.get(coalesceKey)?.promise === promise) {
+            this.noStoreInflight.delete(coalesceKey);
+          }
+        }, NO_STORE_COALESCE_MS);
+        return promise;
+      }
+      return this.request<T>("GET", path, undefined, options);
+    }
     const reload = options?.cache === "reload";
     if (reload) {
       // A foreground refresh must not join an older notification read. Keep
@@ -433,6 +470,7 @@ export class ApiClient {
     this.readInflight.clear();
     this.reloadGenerations.clear();
     this.viewCache.clear();
+    this.noStoreInflight.clear();
   }
 
   public invalidateDomains(...domains: ReadDomain[]): void {
@@ -445,6 +483,9 @@ export class ApiClient {
     }
     if (["fleet", "planet", "scan", "mothership"].some(domain => affected.has(domain as ReadDomain))) {
       this.invalidateDispatchReads();
+    }
+    for (const [key, shared] of this.noStoreInflight) {
+      if ([...shared.domains].some(domain => affected.has(domain))) this.noStoreInflight.delete(key);
     }
   }
 
